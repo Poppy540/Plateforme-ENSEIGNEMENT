@@ -77,6 +77,7 @@ Toujours ouvertes au 2026-11-12 (les hypothèses réglées depuis sont dans `doc
 - **Environnement cloud « Poppy »** (personnel) : hôtes ajoutés avec accord (www.fomesoutra.com, info241.com, gabonmediatime.com, www.gabonreview.com, lunion-archives.org, www.lunion-archives.org) ; script de démarrage `pnpm install --frozen-lockfile` dans `Plateforme-ENSEIGNEMENT/application`. WebFetch ne passe pas par le proxy : utiliser `curl` ; `fetch` de Node demande `NODE_USE_ENV_PROXY=1`.
 - **Navigateur** : depuis Playwright 1.65 (Jalon 26), lancer les tests de bout en bout avec `CHEMIN_CHROMIUM=/opt/pw-browsers/chromium` (navigateur préinstallé de cet environnement, plus ancien) ; GitHub installe le sien.
 - **Versions** : Node 22 partout ; `@types/node` reste en 22.x (règle Dependabot, test `flux-github.test.ts`, ADR 0125).
+- **Bibliothèque Anthropic** : 1.x, version d'API 2026-10-21 : jamais `temperature`/`top_p`/`top_k`, jamais de citations dans un message « user » (test `version-api.test.ts`, ADR 0126) ; premier appel réel = vérification minimale.
 - **Poids des pages** : le préchargement des liens visibles compte dans les « données » et varie selon la machine ; une page chargée de liens les met en `prefetch={false}` (ADR 0124). Le message d'échec du test de poids donne le détail par type.
 - **Imports** : dans `src/lib/pack-pays/` et `src/lib/production/`, les imports locaux portent l'extension `.ts` (scripts lancés par `node`).
 - **Contrôle rapide** : 6 contrôles depuis l'étape 3 du Jalon 23 (format, lint, types, unitaires, liens, audit) ; un lien Markdown cassé le fait échouer.
@@ -96,7 +97,7 @@ Toujours ouvertes au 2026-11-12 (les hypothèses réglées depuis sont dans `doc
 
 ## État d'avancement
 
-- **Jalons 1 à 25 faits** (passages réels des agents mis à part) ; dernier bilan : [`docs/bilans/jalon-25.md`](docs/bilans/jalon-25.md). **`main` contient tout** depuis la fusion de la demande n° 2 (2026-11-19). Bilans dans `docs/bilans/`, décisions dans `docs/decisions/` (ADR 0001 à 0125).
+- **Jalons 1 à 25 faits** (passages réels des agents mis à part) ; dernier bilan : [`docs/bilans/jalon-25.md`](docs/bilans/jalon-25.md). **`main` contient tout** depuis la fusion de la demande n° 2 (2026-11-19). Bilans dans `docs/bilans/`, décisions dans `docs/decisions/` (ADR 0001 à 0126).
 - **La plateforme est construite et testée en simulation** : inscription avec accord du parent, catalogue, leçons, quiz, professeur IA, plan de révision, hors ligne, espaces du référent, de l'enseignant et de l'administration, pilotage complet du pilote (conditions, critères, semaine, fin, clôture), dix agents simulés, exploitation (sauvegardes chiffrées, migrations suivies, paquet, répétition générale), deux packs (Gabon, pays fictif Z) et un modèle pour en ajouter.
 - **Rien n'est déployé, rien n'est souscrit, aucun élève réel.** Rien de technique ne bloque le pilote : ce qui reste dépend du propriétaire (liste par urgence).
 - **Jalons suspendus** : Jalon 21, étapes 2 et 3 (programme du pilote complet) attendent le curriculum de Maths 3e ; l'étape « passages réels des agents » des Jalons 13 à 23 attend la clé API, la relecture des deux skills et l'accord sur le coût (~121 USD).
@@ -105,4 +106,4 @@ Toujours ouvertes au 2026-11-12 (les hypothèses réglées depuis sont dans `doc
 
 ## Prochaine étape
 
-Jalon 25 terminé sauf les passages réels (clé) ; `main` à jour, branche de travail repartie de `main`. Jalon 26 (mises à jour Dependabot) : étape 3 (bibliothèque Anthropic 1.x : guide de migration, adaptation des agents, tests simulés) sur « oui, continue avec l'étape 3 ». Dependabot ouvre désormais des demandes de mise à jour sur `main` : le propriétaire décide de chacune, rien n'est fusionné par Claude Code. Jalon 24 terminé sauf les passages réels (clé). Jalon 23 terminé sauf les passages réels (clé). Reprise du Jalon 21 dès que le curriculum arrive ; passages réels dès la clé.
+Jalon 25 terminé sauf les passages réels (clé) ; `main` à jour, branche de travail repartie de `main`. Jalon 26 (mises à jour Dependabot) : étapes 1 à 3 faites ; étape 4 (passages réels) attend la clé, donc étape 5 (demande de fusion vers `main` et bilan) sur « oui, continue avec l'étape 5 ». Dependabot ouvre désormais des demandes de mise à jour sur `main` : le propriétaire décide de chacune, rien n'est fusionné par Claude Code. Jalon 24 terminé sauf les passages réels (clé). Jalon 23 terminé sauf les passages réels (clé). Reprise du Jalon 21 dès que le curriculum arrive ; passages réels dès la clé.
