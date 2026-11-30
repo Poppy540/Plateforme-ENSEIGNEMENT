@@ -6,13 +6,13 @@
 
 Objectif (plan validé, ADR 0123) : traiter les cinq demandes de mise à jour ouvertes par Dependabot après la fusion dans `main`, chacune vérifiée, puis les amener dans `main` par une demande de fusion que vous fusionnez.
 
-| Étape du plan                       | État           | Remarque                                                                                                                      |
-| ----------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 1. Mises à jour mineures et actions | **Faite**      | ADR 0124. Pages trop lourdes sur GitHub allégées sans relever aucun budget ; défaut d'accessibilité corrigé.                  |
-| 2. TypeScript 6 et types de Node.js | **Faite**      | ADR 0125. TypeScript 6.0.3 sans modification ; types de Node.js alignés sur Node 22, pas 26.                                  |
-| 3. Bibliothèque Anthropic 1.x       | **Faite**      | ADR 0126. Version 1.13.0, version d'API 2026-10-21, sans modification du code ; **appel réel à confirmer à la première clé**. |
-| 4. Passages réels des agents        | **En attente** | Clé API, relecture des deux skills, accord sur le coût (~121 USD).                                                            |
-| 5. Demande de fusion et bilan       | **En cours**   | Ce bilan ; demande de fusion vers `main` ouverte avec ce document, suivie jusqu'au vert. **À fusionner par vous.**            |
+| Étape du plan                       | État           | Remarque                                                                                                                                                                                       |
+| ----------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Mises à jour mineures et actions | **Faite**      | ADR 0124. Pages trop lourdes sur GitHub allégées sans relever aucun budget ; défaut d'accessibilité corrigé.                                                                                   |
+| 2. TypeScript 6 et types de Node.js | **Faite**      | ADR 0125. TypeScript 6.0.3 sans modification ; types de Node.js alignés sur Node 22, pas 26.                                                                                                   |
+| 3. Bibliothèque Anthropic 1.x       | **Faite**      | ADR 0126. Version 1.13.0, version d'API 2026-10-21, sans modification du code ; **appel réel à confirmer à la première clé**.                                                                  |
+| 4. Passages réels des agents        | **En attente** | Clé API, relecture des deux skills, accord sur le coût (~121 USD).                                                                                                                             |
+| 5. Demande de fusion et bilan       | **Faite**      | [Poppy540/Plateforme-ENSEIGNEMENT#9](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/9), **fusionnée par vous** le 2026-11-30 (`bfde3f3`) ; `main` vert ; branche repartie de `main`. |
 
 ## 2. Ce qui a changé
 
@@ -49,9 +49,10 @@ Objectif (plan validé, ADR 0123) : traiter les cinq demandes de mise à jour ou
 
 **Nouveau** :
 
-- **Relire puis fusionner vous-même la demande de fusion du Jalon 26.**
-- **Les demandes de Dependabot**, une fois la fusion faite :
-  - les n° 3 à 6 deviennent inutiles ; Dependabot devrait les fermer de lui-même, sinon fermez-les ;
-  - **la n° 7 (types de Node.js 26) ne doit pas être fusionnée** ; fermez-la.
+- **Après la fusion** : Dependabot a fermé de lui-même les n° 3, 5 et 6 ; la n° 7 (types de Node.js 26) est fermée.
+- **Deux nouvelles demandes de Dependabot**, ouvertes juste après la fusion :
+  - [Poppy540/Plateforme-ENSEIGNEMENT#10](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/10) : CodeQL 4.39.3 → 4.39.5 ;
+  - [Poppy540/Plateforme-ENSEIGNEMENT#11](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/11) : 8 correctifs (bibliothèque Anthropic 1.14.0, Playwright 1.65.1, types de Node.js 22.20.7, Vite 8.4.0…).
+  - **Ne pas les fusionner tout de suite** : plusieurs versions ont moins d'une semaine (la règle du Jalon 20 en demande une). Elles seront reprises au prochain passage de mises à jour. Dependabot pourrait respecter ce délai de lui-même (réglage `cooldown`) : à proposer dans un prochain jalon.
 
 Le reste est dans [Ce qui vous attend](../attentes-proprietaire.md), par urgence. D'abord : le juriste, la lettre de demande du curriculum, le premier référent, la relecture des deux skills, la clé API et l'accord sur le coût, les réglages de GitHub.

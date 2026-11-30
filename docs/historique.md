@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-11-30 : Jalon 26, étape 5 faite — demande n° 9 fusionnée par le propriétaire (`bfde3f3`), `main` vert (vérifications, CodeQL, mécanique des tests d'agents, Dependabot), branche repartie de `main` ; Dependabot a fermé les n° 3, 5, 6 (n° 7 fermée) et ouvert les n° 10 (CodeQL 4.39.5) et 11 (8 correctifs, versions de moins d'une semaine, à reprendre plus tard). **Jalon 26 terminé sauf les passages réels.**
 - 2026-11-30 : Jalon 26, étape 5 commencée — bilan `docs/bilans/jalon-26.md` ; demande de fusion vers `main` ouverte (à fusionner par le propriétaire).
 - 2026-11-30 : Jalon 26, étape 3 faite (ADR 0126) — bibliothèque Anthropic 1.13.0 (version d'API 2026-10-21) sans modification du code ; test de garde `version-api.test.ts` ; batteries simulées des 8 agents inchangées. Appel réel minimal à faire à la première clé.
 - 2026-11-30 : Jalon 26, étape 2 faite (ADR 0125) — TypeScript 6.0.3 (aucune modification ; typescript-eslint 8.71 accepte < 6.1) ; `@types/node` 22.20.5 (22.20.6/7 trop récentes) au lieu de 26 ; `.github/dependabot.yml` : `ignore` des majeures de `@types/node` ; test dans `flux-github.test.ts` (node-version 22 partout = majeure des types = règle Dependabot).
