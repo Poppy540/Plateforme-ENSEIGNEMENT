@@ -1,6 +1,6 @@
 # Plan du Jalon 27 — mises à jour sûres
 
-**Statut** : validé par le propriétaire le 2026-11-30 (piste choisie, ADR 0127). Étape 1 faite (ADR 0128) : délai d'attente de 7 jours pour Dependabot (paquets et actions), test dans `flux-github.test.ts`.
+**Statut** : validé par le propriétaire le 2026-11-30 (piste choisie, ADR 0127). Étape 1 faite (ADR 0128) : délai d'attente de 7 jours pour Dependabot (paquets et actions), test dans `flux-github.test.ts`. Étape 2 commencée le 2026-11-30 : Playwright 1.65.1 et Supabase 2.119.2 appliquées (contrôle 11 / 11, GitHub vert) ; restent, dès qu'elles ont une semaine : CodeQL 4.39.5, bibliothèque Anthropic 1.14.0 et axe 4.14.1 (à partir du 2026-12-02), types de Node.js 22.20.7, types de React 19.3.3 et Vitest 5.1.2 (2026-12-03), Vite 8.4.0 (2026-12-03 après 11 h UTC).
 
 **Objectif** : que Dependabot respecte de lui-même la règle du Jalon 20 (aucune version publiée depuis moins d'une semaine). Puis traiter ses deux demandes ouvertes après la fusion du Jalon 26, une fois leurs versions assez anciennes, et les amener dans `main`.
 
