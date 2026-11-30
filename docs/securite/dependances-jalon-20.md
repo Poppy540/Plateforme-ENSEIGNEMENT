@@ -15,7 +15,7 @@
 
 ## 2. Corrections
 
-Chaque version retenue est la dernière **publiée depuis au moins une semaine**, plutôt que celle du jour.
+Chaque version retenue est la dernière **publiée depuis au moins une semaine**, plutôt que celle du jour. Depuis le Jalon 27, Dependabot applique lui-même ce délai : il ne propose aucune version de moins de 7 jours (réglage `cooldown`, ADR 0128).
 
 | Paquet                   | Avant  | Après      | Comment                                                                                                                        |
 | ------------------------ | ------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |

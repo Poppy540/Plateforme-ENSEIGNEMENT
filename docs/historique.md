@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-11-30 : Jalon 27, étape 1 faite (ADR 0128) — `.github/dependabot.yml` : `cooldown: default-days: 7` pour npm et les actions (syntaxe vérifiée sur le schéma officiel de configuration ; documentation de GitHub injoignable depuis l'environnement) ; test dans `flux-github.test.ts` (délai exactement 7 jours, sans délai plus court par type) ; règle rappelée dans `docs/securite/dependances-jalon-20.md`.
 - 2026-11-30 : Jalon 27, étape 0 faite — plan `docs/plans/jalon-27.md` et ADR 0127 validés (piste choisie : mises à jour sûres ; écartés : textes et heures du pays, accessibilité revue, pause).
 - 2026-11-30 : Jalon 26, étape 5 faite — demande n° 9 fusionnée par le propriétaire (`bfde3f3`), `main` vert (vérifications, CodeQL, mécanique des tests d'agents, Dependabot), branche repartie de `main` ; Dependabot a fermé les n° 3, 5, 6 (n° 7 fermée) et ouvert les n° 10 (CodeQL 4.39.5) et 11 (8 correctifs, versions de moins d'une semaine, à reprendre plus tard). **Jalon 26 terminé sauf les passages réels.**
 - 2026-11-30 : Jalon 26, étape 5 commencée — bilan `docs/bilans/jalon-26.md` ; demande de fusion vers `main` ouverte (à fusionner par le propriétaire).

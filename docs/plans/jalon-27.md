@@ -1,6 +1,6 @@
 # Plan du Jalon 27 — mises à jour sûres
 
-**Statut** : validé par le propriétaire le 2026-11-30 (piste choisie, ADR 0127).
+**Statut** : validé par le propriétaire le 2026-11-30 (piste choisie, ADR 0127). Étape 1 faite (ADR 0128) : délai d'attente de 7 jours pour Dependabot (paquets et actions), test dans `flux-github.test.ts`.
 
 **Objectif** : que Dependabot respecte de lui-même la règle du Jalon 20 (aucune version publiée depuis moins d'une semaine). Puis traiter ses deux demandes ouvertes après la fusion du Jalon 26, une fois leurs versions assez anciennes, et les amener dans `main`.
 
