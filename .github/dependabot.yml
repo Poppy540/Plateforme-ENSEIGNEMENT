@@ -2,6 +2,8 @@
 # et des actions GitHub, regroupées pour limiter le bruit. Chaque proposition passe par le contrôle complet
 # (GitHub Actions) avant toute fusion, décidée par un humain. Les mises à jour majeures arrivent à part : elles
 # demandent l'accord du propriétaire (ADR 0104).
+# Délai d'attente (Jalon 27 ; ADR 0128) : aucune version publiée depuis moins de 7 jours n'est proposée, comme le
+# veut la règle du Jalon 20 (temps de repérer une version retirée ou compromise).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -11,6 +13,8 @@ updates:
       day: monday
       timezone: Africa/Libreville
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     groups:
       correctifs-et-mineures:
         update-types: [minor, patch]
@@ -27,6 +31,8 @@ updates:
       interval: weekly
       day: monday
       timezone: Africa/Libreville
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]

@@ -1,3 +1,7 @@
+# Règle du Jalon 20 appliquée par pnpm (Jalon 27 ; ADR 0129) : aucune version publiée depuis moins de 7 jours
+# (10 080 minutes) n'est installée, y compris parmi les dépendances indirectes.
+minimumReleaseAge: 10080
+
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
