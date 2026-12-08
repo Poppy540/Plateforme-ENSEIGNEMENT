@@ -6,11 +6,11 @@
 
 Objectif (plan validé, ADR 0127) : que la règle du Jalon 20 (aucune version publiée depuis moins d'une semaine) s'applique d'elle-même. Puis traiter les demandes de Dependabot n° 10 et 11, et les amener dans `main` par une demande de fusion que vous fusionnez.
 
-| Étape du plan                 | État         | Remarque                                                                                                                                                                                     |
-| ----------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Délai d'attente Dependabot | **Faite**    | ADR 0128. Dependabot ne propose plus de version de moins de 7 jours ; test de cohérence.                                                                                                     |
-| 2. Demandes n° 10 et 11       | **Faite**    | ADR 0129. Toutes les versions appliquées une fois leur semaine passée ; pnpm refuse désormais les versions trop récentes, dépendances indirectes comprises ; faille de cross-spawn corrigée. |
-| 3. Demande de fusion et bilan | **En cours** | Ce bilan ; demande de fusion vers `main` ouverte avec ce document, suivie jusqu'au vert. **À fusionner par vous.**                                                                           |
+| Étape du plan                 | État      | Remarque                                                                                                                                                                                         |
+| ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Délai d'attente Dependabot | **Faite** | ADR 0128. Dependabot ne propose plus de version de moins de 7 jours ; test de cohérence.                                                                                                         |
+| 2. Demandes n° 10 et 11       | **Faite** | ADR 0129. Toutes les versions appliquées une fois leur semaine passée ; pnpm refuse désormais les versions trop récentes, dépendances indirectes comprises ; faille de cross-spawn corrigée.     |
+| 3. Demande de fusion et bilan | **Faite** | [Poppy540/Plateforme-ENSEIGNEMENT#14](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/14), **fusionnée par vous** le 2026-12-08 (`965238d`) ; `main` vert ; branche repartie de `main`. |
 
 ## 2. Ce qui a changé
 
@@ -46,7 +46,7 @@ Objectif (plan validé, ADR 0127) : que la règle du Jalon 20 (aucune version pu
 
 **Nouveau** :
 
-- **Relire puis fusionner vous-même la demande de fusion du Jalon 27.**
-- **Les demandes de Dependabot n° 12 et 13 : ne pas les fusionner.** Une fois la fusion faite, Dependabot appliquera son délai d'attente et refera ses propositions. Elles seront traitées dans un prochain passage de mises à jour (Next.js 16.5.0 est une mise à jour mineure du cadre de l'application, à vérifier avec soin).
+- **Après la fusion, le délai d'attente marche** : Dependabot a fermé de lui-même les n° 12 et 13. Il a ouvert à la place [Poppy540/Plateforme-ENSEIGNEMENT#15](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/15), avec seulement deux versions qui ont leur semaine : bibliothèque Anthropic 1.15.0 et Supabase 2.120.0 (publiées le 30 novembre).
+- **La n° 15 : ne pas la fusionner directement.** La bibliothèque Anthropic se relit comme une mise à jour d'agents (test de garde, batteries simulées) : elle sera traitée dans un prochain passage de mises à jour, avec les autres versions (Next.js 16.5.0…) une fois leur semaine passée.
 
 Le reste est dans [Ce qui vous attend](../attentes-proprietaire.md), par urgence. D'abord : le juriste, la lettre de demande du curriculum, le premier référent, la relecture des deux skills, la clé API et l'accord sur le coût, les réglages de GitHub.
