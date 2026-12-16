@@ -4,6 +4,7 @@
 import { decompteCloture, type GesteEvalue } from "./cloture";
 import { decompte, type ConditionEvaluee } from "./conditions";
 import { synthese, type CritereEvalue } from "./criteres";
+import type { FormatsDates } from "@/lib/dates";
 
 export type Phase = "preparation" | "en_cours" | "termine" | "cloture";
 
@@ -13,10 +14,6 @@ export const LIBELLES_PHASE: Record<Phase, string> = {
   termine: "Pilote terminé, clôture en cours",
   cloture: "Pilote clôturé",
 };
-
-const formatJour = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
-/** Date lisible (« 3 novembre 2026 ») à partir de AAAA-MM-JJ. */
-export const jour = (iso: string) => formatJour.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
 
 export interface Periode {
   debut: string;
@@ -50,6 +47,7 @@ export function phaseDuPilote(
 }
 
 function prochaineAction(
+  dates: FormatsDates,
   phase: Phase,
   periode: Periode | null,
   conditions: readonly ConditionEvaluee[],
@@ -71,7 +69,7 @@ function prochaineAction(
         libelleLien: "Période du pilote",
       };
     return {
-      texte: `Les 12 conditions sont remplies : le pilote commence le ${jour(periode.debut)}.`,
+      texte: `Les 12 conditions sont remplies : le pilote commence le ${dates.jour(periode.debut)}.`,
       lien: "/administration/conditions",
       libelleLien: "Conditions du pilote",
     };
@@ -122,6 +120,7 @@ export function etatDuPilote(
   criteres: readonly CritereEvalue[],
   gestes: readonly GesteEvalue[],
   aujourdhui: string,
+  dates: FormatsDates,
 ): EtatDuPilote {
   const cloture = decompteCloture(gestes);
   const { remplies, total } = decompte(conditions);
@@ -133,6 +132,6 @@ export function etatDuPilote(
     conditions: { remplies, total },
     criteres: { atteints, aExaminer, arret },
     cloture,
-    action: prochaineAction(phase, periode, conditions, criteres, gestes),
+    action: prochaineAction(dates, phase, periode, conditions, criteres, gestes),
   };
 }

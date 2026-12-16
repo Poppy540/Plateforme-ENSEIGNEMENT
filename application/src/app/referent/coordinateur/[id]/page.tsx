@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { rapportPourReferent } from "@/lib/serveur/coordinateur";
 import { FormulaireClore, FormulaireProposition } from "../formulaires";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
 const GRAVITE = { elevee: "élevée", moyenne: "moyenne", faible: "faible" } as const;
 const TYPES: Record<string, string> = {
   rupture: "rupture de progression",
@@ -23,6 +23,7 @@ const TYPES: Record<string, string> = {
 export default async function PageRapportCoordinateur({
   params,
 }: PageProps<"/referent/coordinateur/[id]">) {
+  const dates = await formatsDuPays();
   const referent = await exigerReferent();
   const { id } = await params;
   const r = await rapportPourReferent(referent, id);
@@ -41,7 +42,7 @@ export default async function PageRapportCoordinateur({
       </h1>
       <p>
         Statut : <strong>{r.statut === "brouillon" ? "brouillon" : "traité"}</strong> · rédigé par
-        le Coordinateur, une intelligence artificielle, le {formatDate.format(new Date(r.creeLe))}.
+        le Coordinateur, une intelligence artificielle, le {dates.dateHeure(new Date(r.creeLe))}.
         Rien n&apos;est appliqué sans votre décision.
       </p>
       {c.refus && <p role="status">{c.refus}</p>}

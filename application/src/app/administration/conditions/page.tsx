@@ -4,6 +4,8 @@ import { decompte, type ConditionEvaluee, type EtatCondition } from "@/lib/pilot
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { conditionsDuPilote } from "@/lib/serveur/conditions-pilote";
 import { cocher, decocher } from "./actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
+import type { FormatsDates } from "@/lib/dates";
 
 // Tableau des 12 conditions du pilote (ADR 0078) : vérifiées par la plateforme quand c'est possible, sinon cochées
 // par le propriétaire avec une preuve courte et datée (tracée). Le décompte sert à la décision de démarrer (G2).
@@ -14,9 +16,7 @@ const LIBELLES: Record<EtatCondition, string> = {
   a_revoir: "À revoir : cochée, mais la vérification échoue",
 };
 
-const formatDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
-
-function Condition({ c }: { c: ConditionEvaluee }) {
+function Condition({ c, dates }: { c: ConditionEvaluee; dates: FormatsDates }) {
   return (
     <li id={`condition-${c.numero}`} className={`carte condition ${c.etat}`}>
       <h2>
@@ -34,8 +34,7 @@ function Condition({ c }: { c: ConditionEvaluee }) {
       )}
       {c.coche && (
         <p>
-          Cochée : « {c.coche.preuve} », preuve du{" "}
-          {formatDate.format(new Date(`${c.coche.date_preuve}T00:00:00Z`))}
+          Cochée : « {c.coche.preuve} », preuve du {dates.jour(c.coche.date_preuve)}
         </p>
       )}
       {c.nature !== "automatique" && (
@@ -88,6 +87,7 @@ function Condition({ c }: { c: ConditionEvaluee }) {
 export default async function PageConditions({
   searchParams,
 }: PageProps<"/administration/conditions">) {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const parametres = await searchParams;
   const conditions = await conditionsDuPilote(administrateur);
@@ -122,7 +122,7 @@ export default async function PageConditions({
       )}
       <ol className="liste-cartes" aria-label="Conditions du pilote">
         {conditions.map((c) => (
-          <Condition key={c.numero} c={c} />
+          <Condition key={c.numero} c={c} dates={dates} />
         ))}
       </ol>
     </main>

@@ -2,6 +2,7 @@ import "server-only";
 import { effectif } from "@/lib/exploitation/indicateurs";
 import { etatDuPilote } from "@/lib/pilote/tableau-de-bord";
 import type { ChiffresSemaine } from "@/lib/pilote/semaine";
+import { formatsDuPays } from "./affichage";
 import { aujourdhui as jourEnBase, avecUtilisateur } from "./base";
 import { clotureDuPilote } from "./cloture-pilote";
 import { conditionsDuPilote } from "./conditions-pilote";
@@ -20,7 +21,14 @@ export async function tableauDeBord(administrateur: string) {
     criteresDuPilote(administrateur),
     clotureDuPilote(administrateur),
   ]);
-  const etat = etatDuPilote(periode, conditions, criteres, gestes, aujourdhui);
+  const etat = etatDuPilote(
+    periode,
+    conditions,
+    criteres,
+    gestes,
+    aujourdhui,
+    await formatsDuPays(),
+  );
   if (etat.phase !== "en_cours") return { ...etat, semaine: null };
   const s = await avecUtilisateur(administrateur, async (client) => {
     const { rows } = await client.query(

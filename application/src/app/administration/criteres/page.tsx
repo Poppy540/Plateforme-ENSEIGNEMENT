@@ -4,6 +4,8 @@ import { synthese, type CritereEvalue, type EtatCritere, type Niveau } from "@/l
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { criteresDuPilote } from "@/lib/serveur/criteres-pilote";
 import { declarer, lever } from "./actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
+import type { FormatsDates } from "@/lib/dates";
 
 // Critères de suspension et d'arrêt du pilote (ADR 0080) : calculés par la plateforme quand la base le permet,
 // sinon déclarés par le propriétaire. La plateforme signale, le propriétaire décide.
@@ -27,13 +29,7 @@ const NIVEAUX: Record<Niveau, { titre: string; note: string }> = {
   arret: { titre: "Arrêt du pilote", note: "Atteint : le pilote s'arrête." },
 };
 
-const formatDate = new Intl.DateTimeFormat("fr-FR", {
-  dateStyle: "long",
-  timeStyle: "short",
-  timeZone: "UTC",
-});
-
-function Critere({ c }: { c: CritereEvalue }) {
+function Critere({ c, dates }: { c: CritereEvalue; dates: FormatsDates }) {
   return (
     <li id={`critere-${c.code}`} className={`carte critere ${c.etat}`}>
       <h3>{c.titre}</h3>
@@ -46,8 +42,7 @@ function Critere({ c }: { c: CritereEvalue }) {
       <p>{c.detail}</p>
       {c.declaration && (
         <p>
-          Motif : « {c.declaration.motif} », le{" "}
-          {formatDate.format(new Date(c.declaration.declare_le))} (UTC)
+          Motif : « {c.declaration.motif} », le {dates.dateHeureLongue(c.declaration.declare_le)}
         </p>
       )}
       {(c.etat === "atteint" || c.etat === "a_examiner") && (
@@ -91,6 +86,7 @@ function Critere({ c }: { c: CritereEvalue }) {
 export default async function PageCriteres({
   searchParams,
 }: PageProps<"/administration/criteres">) {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const parametres = await searchParams;
   const { pays, faits, criteres } = await criteresDuPilote(administrateur);
@@ -159,7 +155,7 @@ export default async function PageCriteres({
             {criteres
               .filter((c) => c.niveau === niveau)
               .map((c) => (
-                <Critere key={c.code} c={c} />
+                <Critere key={c.code} c={c} dates={dates} />
               ))}
           </ul>
         </section>

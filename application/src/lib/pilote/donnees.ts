@@ -2,6 +2,7 @@
 // effacerait aujourd'hui selon les durées du pack, et à quelle date toutes les données du pilote d'une catégorie
 // auraient dépassé leur durée (dernier jour du pilote + durée). Rien n'est effacé. Fonctions pures.
 import { effectif } from "@/lib/exploitation/indicateurs";
+import type { FormatsDates } from "@/lib/dates";
 
 export interface LigneSimulation {
   categorie: string;
@@ -59,20 +60,24 @@ const CATEGORIES: Record<string, { libelle: string; regle: string; personnes: bo
 };
 
 const JOUR_MS = 86_400_000;
-const formatJour = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 
 /** Date à laquelle toutes les données de la catégorie liées au pilote auront dépassé leur durée. */
-export function datePrevue(finPilote: string | null, duree: number | null): string {
+export function datePrevue(
+  finPilote: string | null,
+  duree: number | null,
+  dates: FormatsDates,
+): string {
   if (duree === null) return "Durée non fixée : rien n'est effacé";
   if (!finPilote) return "Dernier jour du pilote non saisi";
-  return formatJour.format(
-    new Date(new Date(`${finPilote}T00:00:00Z`).getTime() + duree * JOUR_MS),
+  return dates.jour(
+    new Date(new Date(`${finPilote}T00:00:00Z`).getTime() + duree * JOUR_MS).toISOString(),
   );
 }
 
 export function simulerSortDesDonnees(
   lignes: readonly LigneSimulation[],
   finPilote: string | null,
+  dates: FormatsDates,
 ): CategorieSimulee[] {
   return lignes.map((l) => {
     const c = CATEGORIES[l.categorie] ?? { libelle: l.categorie, regle: "", personnes: false };
@@ -84,7 +89,7 @@ export function simulerSortDesDonnees(
       duree: l.duree_jours === null ? "non fixée" : `${l.duree_jours} jours`,
       total: nombre(l.total),
       aEffacer: l.duree_jours === null ? "—" : nombre(l.a_effacer),
-      datePrevue: datePrevue(finPilote, l.duree_jours),
+      datePrevue: datePrevue(finPilote, l.duree_jours, dates),
     };
   });
 }

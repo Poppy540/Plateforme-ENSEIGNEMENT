@@ -3,8 +3,7 @@ import { FormulaireQuestionnaire } from "../../composants/formulaire-questionnai
 import { questionnairePourParent } from "@/lib/serveur/mesures";
 import { repondreQuestionnaire } from "./actions";
 import { ActionsParent } from "./formulaires";
-
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "long" });
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 function Liste({ titre, elements }: { titre: string; elements: string[] }) {
   if (elements.length === 0) return null;
@@ -22,6 +21,7 @@ function Liste({ titre, elements }: { titre: string; elements: string[] }) {
 
 // Page ouverte depuis le lien d'un rapport reçu (les parents n'ont pas de compte).
 export default async function PageRapportParent({ searchParams }: PageProps<"/parent/rapport">) {
+  const dates = await formatsDuPays();
   const { jeton } = await searchParams;
   const r = typeof jeton === "string" && jeton !== "" ? await rapportPourParent(jeton) : null;
   if (!r)
@@ -36,8 +36,8 @@ export default async function PageRapportParent({ searchParams }: PageProps<"/pa
     <main className="conteneur">
       <h1>Rapport sur la progression de {r.prenom}</h1>
       <p className="note">
-        Rédigé le {formatDate.format(new Date(r.creeLe))} par son tuteur, une intelligence
-        artificielle. Aucune comparaison avec d&apos;autres élèves.
+        Rédigé le {dates.jourDe(new Date(r.creeLe))} par son tuteur, une intelligence artificielle.
+        Aucune comparaison avec d&apos;autres élèves.
       </p>
       {r.rapport && (
         <>

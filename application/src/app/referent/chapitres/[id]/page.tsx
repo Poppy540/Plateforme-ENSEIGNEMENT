@@ -8,15 +8,16 @@ import { FormulaireDecision } from "./formulaire-decision";
 import { FormulaireLien } from "./formulaire-lien";
 import { FormulaireQuiz } from "./formulaire-quiz";
 import { FormulaireScript } from "./formulaire-script";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 const LIBELLES = { a_valider: "À valider", valide: "Validé", rejete: "Rejeté" } as const;
 const LIBELLES_SCRIPT = { brouillon: "brouillon", valide: "validé", rejete: "rejeté" } as const;
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
 
 export default async function PageChapitreReferent({
   params,
   searchParams,
 }: PageProps<"/referent/chapitres/[id]">) {
+  const dates = await formatsDuPays();
   const utilisateur = await exigerReferent();
   const { id } = await params;
   const chapitre = await chapitrePourReferent(utilisateur, id);
@@ -118,7 +119,7 @@ export default async function PageChapitreReferent({
                 <li key={s.id}>
                   <Link href={`/referent/scripts/${s.id}`}>Version {s.version}</Link> —{" "}
                   {LIBELLES_SCRIPT[s.statut]}, {s.dureeCibleMinutes} min, créée le{" "}
-                  {formatDate.format(new Date(s.creeLe))}
+                  {dates.dateHeure(new Date(s.creeLe))}
                   {s.aRelireEnPriorite && <strong> — à relire en priorité</strong>}
                 </li>
               ))}
@@ -142,7 +143,7 @@ export default async function PageChapitreReferent({
                 <li key={q.id}>
                   <Link href={`/referent/quiz/${q.id}`}>Quiz version {q.version}</Link> —{" "}
                   {LIBELLES_SCRIPT[q.statut]}, {q.nombreQuestions} questions, créé le{" "}
-                  {formatDate.format(new Date(q.creeLe))}
+                  {dates.dateHeure(new Date(q.creeLe))}
                   {q.questionsSignalees > 0 && (
                     <strong> — {q.questionsSignalees} question(s) signalée(s)</strong>
                   )}
@@ -162,7 +163,7 @@ export default async function PageChapitreReferent({
         {chapitre.historique.map((h) => (
           <li key={h.decideLe}>
             Version {h.version} : <strong>{h.decision === "valide" ? "validée" : "rejetée"}</strong>{" "}
-            par {h.valideur ?? "?"} le {formatDate.format(new Date(h.decideLe))}
+            par {h.valideur ?? "?"} le {dates.dateHeure(new Date(h.decideLe))}
             {h.commentaire && <> — « {h.commentaire} »</>}
           </li>
         ))}

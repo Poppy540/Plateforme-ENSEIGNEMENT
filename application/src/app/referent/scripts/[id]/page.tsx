@@ -8,9 +8,9 @@ import { scriptPourReferent } from "@/lib/serveur/scenariste";
 import { FormulaireDecisionContenu, FormulaireRevisionContenu } from "../../formulaires-contenu";
 import { deciderSurScript, demanderRevision } from "./actions";
 import { FormulaireProduction } from "./formulaire-production";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 const LIBELLES = { brouillon: "Brouillon", valide: "Validé", rejete: "Rejeté" } as const;
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 
 /** Met en évidence les points [À VÉRIFIER] dans le texte. */
@@ -43,6 +43,7 @@ function Liste({ titre, elements }: { titre: string; elements: string[] }) {
 }
 
 export default async function PageScriptReferent({ params }: PageProps<"/referent/scripts/[id]">) {
+  const dates = await formatsDuPays();
   const utilisateur = await exigerReferent();
   const { id } = await params;
   const script = await scriptPourReferent(utilisateur, id);
@@ -125,7 +126,7 @@ export default async function PageScriptReferent({ params }: PageProps<"/referen
         <p key={h.decideLe}>
           Version {script.version}{" "}
           <strong>{h.decision === "valide" ? "validée" : "rejetée"}</strong> par {h.valideur ?? "?"}{" "}
-          le {formatDate.format(new Date(h.decideLe))}
+          le {dates.dateHeure(new Date(h.decideLe))}
           {h.commentaire && <> — « {h.commentaire} »</>}
         </p>
       ))}
@@ -143,7 +144,7 @@ export default async function PageScriptReferent({ params }: PageProps<"/referen
             <ul>
               {productions.map((p) => (
                 <li key={p.creeLe}>
-                  {formatDate.format(new Date(p.creeLe))} — version {p.scriptVersion} :{" "}
+                  {dates.dateHeure(new Date(p.creeLe))} — version {p.scriptVersion} :{" "}
                   <strong>{RESULTATS[p.resultat]}</strong>, {formaterUSD(p.coutUSD)}
                   {p.resultat === "deposee" && `, ${formaterDuree(p.dureeSecondes)}`}
                   {p.videoId && (
