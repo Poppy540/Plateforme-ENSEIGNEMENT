@@ -1,6 +1,6 @@
 # Plan du Jalon 28 — heure et langue du pays
 
-**Statut** : validé par le propriétaire le 2026-12-10 (piste choisie, ADR 0130).
+**Statut** : validé par le propriétaire le 2026-12-10 (piste choisie, ADR 0130). Étape 1 faite (ADR 0131) : un seul module `src/lib/dates.ts`, 24 fichiers convertis, test de garde, tests sur les packs du Gabon et fictifs ; question facultative des heures du journal réglée ; contrôle complet 11 / 11.
 
 **Objectif** : chaque date et chaque heure affichée suit le pays du déploiement, lu dans son pack, jamais dans le code.
 

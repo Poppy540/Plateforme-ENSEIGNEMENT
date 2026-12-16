@@ -299,16 +299,6 @@ export const ATTENTES: readonly Attente[] = [
     ou: "Avec l'établissement, pendant le pilote",
     debloque: "L'accessibilité vérifiée en conditions réelles",
   },
-  {
-    code: "heures_journal",
-    urgence: "facultatif",
-    titre:
-      "Décider si les heures du journal de l'administration s'affichent à l'heure du pays (aujourd'hui en UTC ; les dates sont justes)",
-    qui: "Vous",
-    delai: "Une réponse",
-    ou: "Bilan du Jalon 22, § 6",
-    debloque: "Des heures lisibles sans calcul",
-  },
 ];
 
 export function evaluerAttentes(f: FaitsAttentes): AttenteEvaluee[] {
