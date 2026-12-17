@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { rapportConformite } from "@/lib/serveur/conformite";
 import { clore } from "../actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
 const CONFIANCE = { elevee: "élevée", moyenne: "moyenne", faible: "faible" } as const;
 const DONNEE = {
   officielle: "source officielle",
@@ -26,6 +26,7 @@ const PRESENCE = {
 export default async function PageRapportConformite({
   params,
 }: PageProps<"/referent/conformite/[id]">) {
+  const dates = await formatsDuPays();
   const referent = await exigerReferent();
   const { id } = await params;
   const r = await rapportConformite(referent, id);
@@ -44,8 +45,8 @@ export default async function PageRapportConformite({
         Statut : <strong>{r.statut === "brouillon" ? "brouillon" : "traité"}</strong> · document «{" "}
         {r.document.titre} » ({r.document.origine}) · empreinte{" "}
         <code>{r.document.empreinte.slice(0, 12)}</code> · rédigé par l&apos;agent Conformité, une
-        intelligence artificielle, le {formatDate.format(new Date(r.creeLe))}. Ce rapport recommande
-        ; il ne valide rien.
+        intelligence artificielle, le {dates.dateHeure(new Date(r.creeLe))}. Ce rapport recommande ;
+        il ne valide rien.
       </p>
       <p>
         Document{" "}

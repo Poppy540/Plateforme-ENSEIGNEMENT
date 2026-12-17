@@ -10,12 +10,12 @@ import { scriptsARelire } from "@/lib/serveur/scenariste";
 import { videosPourTableau } from "@/lib/serveur/videos";
 import { accueilVu, chapitresPiloteDuReferent } from "@/lib/serveur/pilote";
 import { commencer } from "./accueil/actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Liens sans préchargement (Jalon 26, ADR 0124) : la page liée se charge au clic, rien d'avance.
 
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
-
 export default async function PageReferent() {
+  const dates = await formatsDuPays();
   const utilisateur = await exigerReferent();
   const premiereVisite = !(await accueilVu(utilisateur));
   const pilote = await chapitresPiloteDuReferent(utilisateur);
@@ -152,7 +152,7 @@ export default async function PageReferent() {
                 Revue {r.famille} version {r.version}
               </Link>{" "}
               — {r.statut === "brouillon" ? "à traiter" : "traitée"},{" "}
-              {formatDate.format(new Date(r.creeLe))}
+              {dates.dateHeure(new Date(r.creeLe))}
             </li>
           ))}
         </ul>
@@ -216,7 +216,7 @@ export default async function PageReferent() {
             {tableau.decisionsRecentes.map((d) => (
               <li key={`${d.unite}-${d.titre}-${d.decideLe}`}>
                 {d.decision === "valide" ? "Validé" : "Rejeté"} : {d.titre} ({d.unite}) —{" "}
-                {formatDate.format(new Date(d.decideLe))}
+                {dates.dateHeure(new Date(d.decideLe))}
               </li>
             ))}
           </ul>

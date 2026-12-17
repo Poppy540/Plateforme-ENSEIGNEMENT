@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { formatsDuNavigateur } from "@/lib/dates";
 
 // Connexions lentes et coupures (Jalon 5, étape 1 ; ADR 0044) : enregistrement du service worker, clé de la
 // session (les copies hors ligne d'une autre personne sont effacées), bandeau hors ligne, déconnexion qui
@@ -84,9 +85,8 @@ function useCopieDu(): string | null {
   );
 }
 
-const formatCopie = new Intl.DateTimeFormat("fr", { dateStyle: "long", timeStyle: "short" });
-
-export function BandeauHorsLigne() {
+/** `locale` : langue du pays du déploiement (`reglagesAffichage()`) ; l'heure est celle de l'appareil. */
+export function BandeauHorsLigne({ locale }: { locale: string }) {
   const enLigne = useEnLigne();
   const copieDu = useCopieDu();
   if (enLigne && !copieDu) return null;
@@ -94,7 +94,8 @@ export function BandeauHorsLigne() {
   return (
     <p role="status" className="bandeau-hors-ligne">
       Tu es hors connexion : tu lis la copie enregistrée
-      {date ? ` le ${formatCopie.format(date)}` : ""}. Tes questions partiront au retour du réseau.
+      {date ? ` le ${formatsDuNavigateur(locale).dateHeureLongue(date)}` : ""}. Tes questions
+      partiront au retour du réseau.
     </p>
   );
 }
@@ -116,7 +117,7 @@ export function FormulaireDeconnexion({ action }: { action: () => Promise<void> 
 }
 
 /** Liste des chapitres gardés sur l'appareil pour la session en cours (page hors ligne). */
-export function ChapitresGardes() {
+export function ChapitresGardes({ locale }: { locale: string }) {
   const [liste, setListe] = useState<{ url: string; titre: string; gardeLe: string }[] | null>(
     null,
   );
@@ -136,14 +137,14 @@ export function ChapitresGardes() {
   }, []);
   if (liste === null) return <p>Recherche des pages enregistrées…</p>;
   if (liste.length === 0) return <p>Aucune page enregistrée sur cet appareil pour le moment.</p>;
-  const format = new Intl.DateTimeFormat("fr", { dateStyle: "short", timeStyle: "short" });
+  const dates = formatsDuNavigateur(locale);
   return (
     <ul className="chapitres-gardes">
       {liste.map((c) => (
         <li key={c.url}>
           <a href={c.url}>{decodeURIComponent(c.titre)}</a>
           {c.gardeLe && (
-            <span className="note"> — enregistré le {format.format(new Date(c.gardeLe))}</span>
+            <span className="note"> — enregistré le {dates.dateHeureCourte(c.gardeLe)}</span>
           )}
         </li>
       ))}

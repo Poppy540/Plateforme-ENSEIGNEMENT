@@ -4,6 +4,8 @@ import { decompteCloture, type EtatGeste, type GesteEvalue } from "@/lib/pilote/
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { clotureDuPilote } from "@/lib/serveur/cloture-pilote";
 import { cocher, decider, decocher } from "./actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
+import type { FormatsDates } from "@/lib/dates";
 
 // Clôture du pilote (ADR 0085) : gestes vérifiés par la plateforme ou cochés avec une preuve, décision finale
 // notée au journal du pilote. Rien n'est supprimé ici (sort des données : étape suivante, simulation seulement).
@@ -13,9 +15,8 @@ const ETATS: Record<EtatGeste, string> = {
   a_faire: "À faire",
   sans_objet: "Sans objet",
 };
-const formatDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 
-function Geste({ g }: { g: GesteEvalue }) {
+function Geste({ g, dates }: { g: GesteEvalue; dates: FormatsDates }) {
   return (
     <li id={`geste-${g.code}`} className={`carte condition ${g.etat === "fait" ? "remplie" : ""}`}>
       <h2>{g.titre}</h2>
@@ -55,8 +56,7 @@ function Geste({ g }: { g: GesteEvalue }) {
       )}
       {g.coche && (
         <p>
-          Coché : « {g.coche.preuve} », preuve du{" "}
-          {formatDate.format(new Date(`${g.coche.date_preuve}T00:00:00Z`))}
+          Coché : « {g.coche.preuve} », preuve du {dates.jour(g.coche.date_preuve)}
         </p>
       )}
       {g.nature === "coche" && (
@@ -105,6 +105,7 @@ function Geste({ g }: { g: GesteEvalue }) {
 }
 
 export default async function PageCloture({ searchParams }: PageProps<"/administration/cloture">) {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const parametres = await searchParams;
   const gestes = await clotureDuPilote(administrateur);
@@ -137,7 +138,7 @@ export default async function PageCloture({ searchParams }: PageProps<"/administ
       )}
       <ol className="liste-cartes" aria-label="Gestes de clôture">
         {gestes.map((g) => (
-          <Geste key={g.code} g={g} />
+          <Geste key={g.code} g={g} dates={dates} />
         ))}
       </ol>
     </main>

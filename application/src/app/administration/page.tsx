@@ -17,11 +17,11 @@ import {
   suspendre,
   traiter,
 } from "./actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Liens sans préchargement (Jalon 26) : une page qui aligne beaucoup de liens ne fait pas télécharger d'avance
 // toutes les pages liées ; celle qu'on ouvre se charge au clic (données comptées en 2G, ADR 0124).
 
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "short", timeStyle: "short" });
 const STATUTS: Record<string, string> = {
   en_attente: "en attente",
   en_cours: "en cours",
@@ -108,6 +108,7 @@ function ChampsReprise({ id }: { id: string }) {
 }
 
 export default async function PageAdministration({ searchParams }: PageProps<"/administration">) {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const parametres = await searchParams;
   const { erreur, ok } = messageDeLAdresse(parametres);
@@ -217,7 +218,7 @@ export default async function PageAdministration({ searchParams }: PageProps<"/a
         ) : (
           <>
             Accès des élèves : <strong>fermé</strong> depuis le{" "}
-            {formatDate.format(new Date(t.accesEleves.majLe))}
+            {dates.dateHeureCourte(new Date(t.accesEleves.majLe))}
             {t.accesEleves.motif && <> — {t.accesEleves.motif}</>}
           </>
         )}
@@ -296,7 +297,7 @@ export default async function PageAdministration({ searchParams }: PageProps<"/a
               {f.priorite === 1 ? "IMMÉDIAT" : `priorité ${f.priorite}`} · {f.nature} ·{" "}
               {MOTIFS[f.motif] ?? f.motif}
             </strong>{" "}
-            ({SOURCES[f.source] ?? f.source}, {formatDate.format(new Date(f.creeLe))}
+            ({SOURCES[f.source] ?? f.source}, {dates.dateHeureCourte(new Date(f.creeLe))}
             {f.statut === "en_cours" && ", pris en charge"}) — {f.resume}
             <form action={traiter} className="actions">
               <input type="hidden" name="nature" value={f.nature} />
@@ -327,7 +328,7 @@ export default async function PageAdministration({ searchParams }: PageProps<"/a
       <ul>
         {t.taches.map((x) => (
           <li key={x.id}>
-            {formatDate.format(new Date(x.creeLe))} · {x.type} → {x.agent} :{" "}
+            {dates.dateHeureCourte(new Date(x.creeLe))} · {x.type} → {x.agent} :{" "}
             <strong>{STATUTS[x.statut] ?? x.statut}</strong> · priorité {x.priorite} · tentatives{" "}
             {x.tentatives} · {formaterUSD(x.coutUSD)}
             {x.motif && <> — {x.motif}</>}
@@ -345,7 +346,7 @@ export default async function PageAdministration({ searchParams }: PageProps<"/a
         {documents.map((d) => (
           <li key={d.id}>
             <strong>{d.titre}</strong> ({d.referentiel}, {d.format === "pdf" ? "PDF" : "texte"},{" "}
-            {formatDate.format(new Date(d.deposeLe))}, {d.rapports} rapport(s)) — {d.origine}
+            {dates.dateHeureCourte(new Date(d.deposeLe))}, {d.rapports} rapport(s)) — {d.origine}
             <form action={supprimerDocument} className="actions">
               <input type="hidden" name="document" value={d.id} />
               <label>

@@ -5,13 +5,13 @@ import { ficheCandidat, referentielsRecrutement } from "@/lib/serveur/recrutemen
 import { annuler, approuver, changerStatut, supprimer } from "../actions";
 import { FormulaireEnvoi, FormulaireTache } from "../formulaires";
 import { ADEQUATIONS, NATURES, STATUTS_CANDIDAT, STATUTS_MESSAGE } from "../libelles";
-
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Fiche d'un candidat : tâches de l'agent, approbation (empreinte du texte affiché), envoi simulé, décisions.
 export default async function PageCandidat({
   params,
 }: PageProps<"/administration/recrutement/[id]">) {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const { id } = await params;
   const c = await ficheCandidat(administrateur, id);
@@ -74,9 +74,9 @@ export default async function PageCandidat({
           </p>
           <p style={{ whiteSpace: "pre-wrap" }}>{m.texte}</p>
           <p className="note">
-            Rédigé le {formatDate.format(new Date(m.creeLe))}
-            {m.approuveLe && ` ; approuvé le ${formatDate.format(new Date(m.approuveLe))}`}
-            {m.envoyeLe && ` ; envoyé le ${formatDate.format(new Date(m.envoyeLe))}`}. Empreinte :{" "}
+            Rédigé le {dates.dateHeure(new Date(m.creeLe))}
+            {m.approuveLe && ` ; approuvé le ${dates.dateHeure(new Date(m.approuveLe))}`}
+            {m.envoyeLe && ` ; envoyé le ${dates.dateHeure(new Date(m.envoyeLe))}`}. Empreinte :{" "}
             <code>{m.empreinte.slice(0, 12)}</code>
           </p>
           {!arret && m.statut === "brouillon" && (
@@ -135,7 +135,7 @@ export default async function PageCandidat({
             </ul>
           )}
           <p className="note">
-            Brouillon du {formatDate.format(new Date(d.creeLe))} : rien n&apos;est conclu avant la
+            Brouillon du {dates.dateHeure(new Date(d.creeLe))} : rien n&apos;est conclu avant la
             signature humaine.
           </p>
         </article>
