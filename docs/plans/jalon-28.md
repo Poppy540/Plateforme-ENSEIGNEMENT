@@ -1,6 +1,6 @@
 # Plan du Jalon 28 — heure et langue du pays
 
-**Statut** : validé par le propriétaire le 2026-12-10 (piste choisie, ADR 0130). Étape 1 faite (ADR 0131) : un seul module `src/lib/dates.ts`, 24 fichiers convertis, test de garde, tests sur les packs du Gabon et fictifs ; question facultative des heures du journal réglée ; contrôle complet 11 / 11. Étape 2 faite : test de bout en bout `heure-du-pays.spec.ts` (note de 23 h 30 en heure universelle affichée le lendemain à 00:30), capture `docs/demo/jalon-28/`, poids des 41 pages comparés avant / après (3 pages à +1 Ko, toutes dans leur budget).
+**Statut** : validé par le propriétaire le 2026-12-10 (piste choisie, ADR 0130). Étape 1 faite (ADR 0131) : un seul module `src/lib/dates.ts`, 24 fichiers convertis, test de garde, tests sur les packs du Gabon et fictifs ; question facultative des heures du journal réglée ; contrôle complet 11 / 11. Étape 2 faite : test de bout en bout `heure-du-pays.spec.ts` (note de 23 h 30 en heure universelle affichée le lendemain à 00:30), capture `docs/demo/jalon-28/`, poids des 41 pages comparés avant / après (3 pages à +1 Ko, toutes dans leur budget). Étape 3 en cours : bilan `docs/bilans/jalon-28.md`, demande de fusion vers `main` (à fusionner par le propriétaire).
 
 **Objectif** : chaque date et chaque heure affichée suit le pays du déploiement, lu dans son pack, jamais dans le code.
 

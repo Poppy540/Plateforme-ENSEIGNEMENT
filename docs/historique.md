@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-17 : Jalon 28, étape 3 commencée — bilan `docs/bilans/jalon-28.md` ; demande de fusion vers `main` ouverte. Dependabot : n° 15 remplacée par la n° 17 (7 mises à jour), n° 16 (action) : à traiter au prochain passage.
 - 2026-12-17 : Jalon 28, étape 2 faite — test de bout en bout `heure-du-pays.spec.ts`, capture `docs/demo/jalon-28/01-journal-heure-du-pays.png`, poids des 41 pages comparés avant / après le jalon (3 pages à +1 Ko, aucune hors budget, aucun budget relevé).
 - 2026-12-16 : Jalon 28, étape 1 faite (ADR 0131) — `src/lib/dates.ts` formate dates et heures avec le fuseau et la langue du pack (table `pays`) ; jour du calendrier jamais décalé, instants à l'heure du pays ; 24 fichiers convertis ; test de garde contre tout format en dur ; « heures du journal » retiré des attentes ; contrôle complet 11 / 11.
 - 2026-12-10 : Jalon 28, étape 0 faite — plan `docs/plans/jalon-28.md` et ADR 0130 validés (piste choisie : heure et langue du pays ; écartés : mises à jour suivantes, accessibilité revue, pause).
