@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-17 : Jalon 28, étape 2 faite — test de bout en bout `heure-du-pays.spec.ts`, capture `docs/demo/jalon-28/01-journal-heure-du-pays.png`, poids des 41 pages comparés avant / après le jalon (3 pages à +1 Ko, aucune hors budget, aucun budget relevé).
 - 2026-12-16 : Jalon 28, étape 1 faite (ADR 0131) — `src/lib/dates.ts` formate dates et heures avec le fuseau et la langue du pack (table `pays`) ; jour du calendrier jamais décalé, instants à l'heure du pays ; 24 fichiers convertis ; test de garde contre tout format en dur ; « heures du journal » retiré des attentes ; contrôle complet 11 / 11.
 - 2026-12-10 : Jalon 28, étape 0 faite — plan `docs/plans/jalon-28.md` et ADR 0130 validés (piste choisie : heure et langue du pays ; écartés : mises à jour suivantes, accessibilité revue, pause).
 - 2026-12-08 : Jalon 27 terminé — demande n° 14 fusionnée par le propriétaire (`965238d`), `main` vert, branche repartie de `main`. Le délai d'attente marche : Dependabot a fermé les n° 12 et 13 et ouvert la n° 15 (bibliothèque Anthropic 1.15.0, Supabase 2.120.0, versions d'une semaine), à traiter au prochain passage.

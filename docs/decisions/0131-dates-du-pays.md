@@ -25,6 +25,12 @@ Le pack contient déjà `fuseau_horaire` et `langue_enseignement` (`pays.yaml`),
    - la langue des pages (`<html lang="fr">`) reste celle de l'interface, écrite en français (ADR 0012) ;
    - les montants en dollars des coûts ne sont pas des dates et ne changent pas.
 
+## Vérifications (étape 2, 2026-12-17)
+
+- Test de bout en bout `heure-du-pays.spec.ts` : une note du journal écrite à 23 h 30 en heure universelle s'affiche « 9 décembre 2026 à 00:30 » (heure du pays du pilote), sans « (UTC) ». Capture : `docs/demo/jalon-28/`.
+- Poids des 41 pages mesurés avant et après le jalon, sur la même machine : 38 inchangés, 3 pages d'élève à +1 Ko (l'outil des dates sert aussi aux copies hors ligne), toutes dans leur budget. Aucun budget relevé.
+- Cas limites couverts par les tests unitaires : minuit, changement d'heure, fuseau vide ou inconnu, plusieurs pays.
+
 ## Conséquences
 
 - Au Gabon, les heures s'affichent à l'heure de Libreville, sans mention « (UTC) ». La question facultative du Jalon 22 (heures du journal) est réglée et retirée de la liste d'attentes.
