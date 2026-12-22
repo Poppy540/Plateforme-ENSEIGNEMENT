@@ -1,6 +1,6 @@
 # Plan du Jalon 29 — mises à jour de décembre
 
-**Statut** : validé par le propriétaire le 2026-12-22 (piste choisie, ADR 0132). Prochaine étape : étape 1.
+**Statut** : validé par le propriétaire le 2026-12-22 (piste choisie, ADR 0132). Étape 1 faite (ADR 0133) : actions et 7 mises à jour appliquées (Next.js 16.5.1, Playwright 1.66.0…) ; +2 Ko par page dus au cadre ; `/espace` arrivait pile à son budget, ses liens secondaires ne sont plus préchargés (155 / 160 Ko) ; aucun budget relevé ; contrôle complet 11 / 11. Prochaine étape : étape 2.
 
 **Objectif** : Dependabot propose deux demandes de mise à jour. Aucune n'est fusionnée.
 

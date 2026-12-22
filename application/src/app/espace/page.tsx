@@ -60,7 +60,9 @@ export default async function PageEspace() {
           </p>
           {questionnaire && (
             <p>
-              <Link href="/espace/questionnaire">Donne ton avis (questionnaire anonyme)</Link>
+              <Link prefetch={false} href="/espace/questionnaire">
+                Donne ton avis (questionnaire anonyme)
+              </Link>
             </p>
           )}
         </>
@@ -91,11 +93,16 @@ export default async function PageEspace() {
       {profil.statut === "suspendu" && (
         <p role="status">Ton compte est suspendu. Contacte le support depuis la page Aide.</p>
       )}
+      {/* Liens secondaires sans préchargement (ADR 0133) : rien de téléchargé d'avance en connexion lente. */}
       <p>
-        <Link href="/espace/mes-donnees">Mes données (télécharger, supprimer mon compte)</Link>
+        <Link prefetch={false} href="/espace/mes-donnees">
+          Mes données (télécharger, supprimer mon compte)
+        </Link>
       </p>
       <p>
-        <Link href="/aide">Aide</Link>
+        <Link prefetch={false} href="/aide">
+          Aide
+        </Link>
       </p>
       <FormulaireDeconnexion action={seDeconnecter} />
     </main>

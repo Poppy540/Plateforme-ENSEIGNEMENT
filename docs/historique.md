@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-22 : Jalon 29, étape 1 faite — actions (setup-node 7.2.0, CodeQL 4.39.6) et 7 mises à jour (Next.js 16.5.1, Supabase 2.120.0, Playwright 1.66.0, types de Node.js 22.20.8, eslint-config-next, Prettier 3.10.3, Vite 8.4.2) ; poids des 41 pages comparés : +2 Ko chacune ; liens secondaires de `/espace` sans préchargement (160 → 155 Ko) ; aucun budget relevé ; contrôle complet 11 / 11 (ADR 0133).
 - 2026-12-22 : Jalon 29 planifié — mises à jour de décembre (plan `docs/plans/jalon-29.md`, ADR 0132) : actions et mises à jour, puis bibliothèque Anthropic, puis demande de fusion.
 - 2026-12-22 : Jalon 28 terminé — demande n° 18 fusionnée par le propriétaire (`aa08d24`), `main` vert, branche repartie de `main`. Dependabot : n° 16 et 17 remplacées par les n° 19 (actions) et 20 (8 mises à jour dont Next.js 16.5.1, bibliothèque Anthropic 1.20.0), à traiter au prochain passage.
 - 2026-12-17 : Jalon 28, étape 3 commencée — bilan `docs/bilans/jalon-28.md` ; demande de fusion vers `main` ouverte. Dependabot : n° 15 remplacée par la n° 17 (7 mises à jour), n° 16 (action) : à traiter au prochain passage.
