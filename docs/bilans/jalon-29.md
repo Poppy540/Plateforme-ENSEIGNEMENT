@@ -6,11 +6,11 @@
 
 Objectif (plan validé, ADR 0132) : vérifier les deux demandes de Dependabot, les appliquer sur la branche de travail, puis les amener dans `main` par une demande de fusion que vous fusionnez.
 
-| Étape du plan                 | État         | Remarque                                                                                                     |
-| ----------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------ |
-| 1. Actions et mises à jour    | **Faite**    | ADR 0133. Next.js 16.5.1, Playwright 1.66.0 et le reste ; poids des 41 pages comparés ; aucun budget relevé. |
-| 2. Bibliothèque Anthropic     | **Faite**    | ADR 0134. 1.21.0 ; aucune modification du code ; tests simulés des 8 agents identiques à ceux de la 1.14.0.  |
-| 3. Demande de fusion et bilan | **En cours** | Demande de fusion vers `main` ouverte ; à fusionner par vous.                                                |
+| Étape du plan                 | État      | Remarque                                                                                                                                                                                         |
+| ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Actions et mises à jour    | **Faite** | ADR 0133. Next.js 16.5.1, Playwright 1.66.0 et le reste ; poids des 41 pages comparés ; aucun budget relevé.                                                                                     |
+| 2. Bibliothèque Anthropic     | **Faite** | ADR 0134. 1.21.0 ; aucune modification du code ; tests simulés des 8 agents identiques à ceux de la 1.14.0.                                                                                      |
+| 3. Demande de fusion et bilan | **Faite** | [Poppy540/Plateforme-ENSEIGNEMENT#21](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/21), **fusionnée par vous** le 2026-12-22 (`13a8a98`) ; `main` vert ; branche repartie de `main`. |
 
 ## 2. Ce qui a changé
 
@@ -47,7 +47,9 @@ Objectif (plan validé, ADR 0132) : vérifier les deux demandes de Dependabot, l
 
 **Nouveau** :
 
-- **Relire puis fusionner vous-même la demande de fusion du jalon.**
-- **Ne pas fusionner les demandes n° 19 et 20 de Dependabot** : leur contenu arrive dans `main` par la demande du jalon. Dependabot les fermera ensuite de lui-même.
+- **Demandes de Dependabot : ne pas les fusionner directement.** Les n° 19 et 20 sont fermées. Dependabot a déjà ouvert deux nouvelles demandes, des correctifs :
+  - [Poppy540/Plateforme-ENSEIGNEMENT#22](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/22) : CodeQL 4.39.7 ;
+  - [Poppy540/Plateforme-ENSEIGNEMENT#23](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/23) : Next.js 16.5.2, types de React 19.3.4, eslint-config-next 16.5.2, Vite 8.4.4.
+  - Elles seront traitées au prochain passage de mises à jour, en surveillant le poids des pages élèves (158 Ko sur 160).
 
 Le reste est dans [Ce qui vous attend](../attentes-proprietaire.md), par urgence. D'abord : le juriste, la lettre de demande du curriculum, le premier référent, la relecture des deux skills, la clé API et l'accord sur le coût, les réglages de GitHub.
