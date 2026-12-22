@@ -4,6 +4,7 @@ import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { quizPourReferent } from "@/lib/serveur/evaluateur";
 import { FormulaireDecisionContenu, FormulaireRevisionContenu } from "../../formulaires-contenu";
 import { deciderSurQuiz, demanderRevisionQuiz } from "./actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 const LIBELLES = { brouillon: "Brouillon", valide: "Validé", rejete: "Rejeté" } as const;
 const TYPES = { qcm: "QCM", vrai_faux: "Vrai ou faux", reponse_courte: "Réponse courte" } as const;
@@ -12,9 +13,9 @@ const NATURES = {
   prerequis: "erreur de prérequis",
   confusion_chapitre: "confusion du chapitre",
 } as const;
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
 
 export default async function PageQuizReferent({ params }: PageProps<"/referent/quiz/[id]">) {
+  const dates = await formatsDuPays();
   const utilisateur = await exigerReferent();
   const { id } = await params;
   const detail = await quizPourReferent(utilisateur, id);
@@ -159,7 +160,7 @@ export default async function PageQuizReferent({ params }: PageProps<"/referent/
         <p key={h.decideLe}>
           Version {detail.version}{" "}
           <strong>{h.decision === "valide" ? "validée" : "rejetée"}</strong> par {h.valideur ?? "?"}{" "}
-          le {formatDate.format(new Date(h.decideLe))}
+          le {dates.dateHeure(new Date(h.decideLe))}
           {h.commentaire && <> — « {h.commentaire} »</>}
         </p>
       ))}

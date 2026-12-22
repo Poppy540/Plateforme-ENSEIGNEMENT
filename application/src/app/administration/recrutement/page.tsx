@@ -3,13 +3,13 @@ import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { listeCandidats, referentielsRecrutement } from "@/lib/serveur/recrutement";
 import { FormulaireCandidat } from "./formulaires";
 import { ADEQUATIONS, STATUTS_CANDIDAT } from "./libelles";
-
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "short" });
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Pipeline de recrutement des enseignants-référents (ADR 0010, 0040) : le propriétaire décide de tout.
 export default async function PageRecrutement({
   searchParams,
 }: PageProps<"/administration/recrutement">) {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const { referentiel: choisi } = await searchParams;
   const tous = await referentielsRecrutement(administrateur);
@@ -60,7 +60,7 @@ export default async function PageRecrutement({
                   <td>{c.adequation ? (ADEQUATIONS[c.adequation] ?? c.adequation) : "—"}</td>
                   <td>{STATUTS_CANDIDAT[c.statut] ?? c.statut}</td>
                   <td>{c.enAttente}</td>
-                  <td>{formatDate.format(new Date(c.majLe))}</td>
+                  <td>{dates.dateCourte(new Date(c.majLe))}</td>
                 </tr>
               ))}
             </tbody>

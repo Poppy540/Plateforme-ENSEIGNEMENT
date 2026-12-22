@@ -3,14 +3,14 @@ import Link from "next/link";
 import { libelleJournal } from "@/lib/pilote/semaine";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { finDeSemaine, semaineDuPilote, versionDemandee } from "@/lib/serveur/semaine-pilote";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Rapport hebdomadaire agrégé du pilote (ADR 0082) : les 5 questions du retour d'expérience, semaine et semaine
 // précédente ; version équipe ou version établissement (sans coûts ni détail des agents). Imprimable.
 
-const formatJour = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
-const jour = (iso: string) => formatJour.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
-
 export default async function PageSemaine({ searchParams }: PageProps<"/administration/semaine">) {
+  const dates = await formatsDuPays();
+  const jour = dates.jour;
   const administrateur = await exigerAdministrateur();
   const parametres = await searchParams;
   const fin = finDeSemaine(parametres.fin, await aujourdhui());
@@ -106,7 +106,7 @@ export default async function PageSemaine({ searchParams }: PageProps<"/administ
             <ul>
               {r.journal.map((e) => (
                 <li key={`${e.cree_le}-${e.type}`}>
-                  {jour(e.cree_le)} — {libelleJournal(e.type)}
+                  {dates.jourDe(e.cree_le)} — {libelleJournal(e.type)}
                   {e.agent ? ` (${e.agent})` : ""} : {e.texte}
                 </li>
               ))}

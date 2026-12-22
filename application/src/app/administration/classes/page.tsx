@@ -6,12 +6,12 @@ import { classesAdministration, optionsClasse } from "@/lib/serveur/classes-admi
 import { appellationsParReferentiel } from "@/lib/serveur/referentiels";
 import { annulerInvitations, capacite } from "./actions";
 import { ActionsCode, FormulaireClasse } from "./formulaires";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Classes du pilote (ADR 0063, 0067) : création, liste sans les codes, nouveaux codes, annulation.
 
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "short" });
-
 export default async function PageClasses({ searchParams }: PageProps<"/administration/classes">) {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const parametres = await searchParams;
   const { erreur, ok } = messageDeLAdresse(parametres);
@@ -80,7 +80,7 @@ export default async function PageClasses({ searchParams }: PageProps<"/administ
             </form>
             <span>
               Code de classe :{" "}
-              {c.code_valide ? `valable jusqu'au ${formatDate.format(c.code_expire_le)}` : "expiré"}
+              {c.code_valide ? `valable jusqu'au ${dates.dateCourte(c.code_expire_le)}` : "expiré"}
             </span>
             <span>
               Enseignant :{" "}

@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { AGENTS_FACE_AUX_ELEVES, GESTES, evaluerCloture, type FaitsCloture } from "./cloture";
 import { CONDITIONS_PILOTE, evaluerConditions, type FaitsPilote } from "./conditions";
 import { CRITERES, evaluerCriteres, type FaitsCriteres } from "./criteres";
+import { formatsDates } from "../dates";
 import { etatDuPilote, phaseDuPilote } from "./tableau-de-bord";
+
+const DATES = formatsDates({ fuseau: "Africa/Libreville", locale: "fr-GA" });
 
 const AUJOURDHUI = "2026-10-28";
 const FAITS_PRETS: FaitsPilote = {
@@ -75,11 +78,25 @@ describe("tableau de bord du pilote (ADR 0088)", () => {
   });
 
   it("préparation : la première condition à remplir, puis la saisie des dates", () => {
-    const depart = etatDuPilote(null, conditionsAuDepart, criteresCalmes, gestesDeFin, AUJOURDHUI);
+    const depart = etatDuPilote(
+      null,
+      conditionsAuDepart,
+      criteresCalmes,
+      gestesDeFin,
+      AUJOURDHUI,
+      DATES,
+    );
     expect(depart.phase).toBe("preparation");
     expect(depart.action.lien).toBe("/administration/conditions#condition-1");
     expect(depart.conditions).toEqual({ remplies: 2, total: 12 });
-    const pret = etatDuPilote(null, conditionsCompletes, criteresCalmes, gestesDeFin, AUJOURDHUI);
+    const pret = etatDuPilote(
+      null,
+      conditionsCompletes,
+      criteresCalmes,
+      gestesDeFin,
+      AUJOURDHUI,
+      DATES,
+    );
     expect(pret.action).toMatchObject({ lien: "/administration/fin-pilote" });
     const avant = etatDuPilote(
       { debut: "2026-11-03", fin: null },
@@ -87,6 +104,7 @@ describe("tableau de bord du pilote (ADR 0088)", () => {
       criteresCalmes,
       gestesDeFin,
       AUJOURDHUI,
+      DATES,
     );
     expect(avant.action.texte).toBe(
       "Les 12 conditions sont remplies : le pilote commence le 3 novembre 2026.",
@@ -101,6 +119,7 @@ describe("tableau de bord du pilote (ADR 0088)", () => {
       criteresCalmes,
       gestesDeFin,
       AUJOURDHUI,
+      DATES,
     );
     expect(calme.action.lien).toBe("/administration/semaine");
     const alerte = etatDuPilote(
@@ -113,6 +132,7 @@ describe("tableau de bord du pilote (ADR 0088)", () => {
       ),
       gestesDeFin,
       AUJOURDHUI,
+      DATES,
     );
     expect(alerte.criteres.atteints).toBe(1);
     expect(alerte.action.lien).toBe("/administration/criteres#critere-detresse_hors_delai");
@@ -127,6 +147,7 @@ describe("tableau de bord du pilote (ADR 0088)", () => {
       criteresCalmes,
       gestesDeFin,
       AUJOURDHUI,
+      DATES,
     );
     expect(termine.phase).toBe("termine");
     expect(termine.action.lien).toBe("/administration/cloture#geste-questionnaires_fin");
@@ -151,6 +172,7 @@ describe("tableau de bord du pilote (ADR 0088)", () => {
       criteresCalmes,
       complets,
       AUJOURDHUI,
+      DATES,
     );
     expect(cloture.phase).toBe("cloture");
     expect(cloture.action.lien).toBe("/administration/donnees");

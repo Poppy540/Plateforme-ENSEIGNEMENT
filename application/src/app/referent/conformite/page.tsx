@@ -3,11 +3,11 @@ import Link from "next/link";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { espaceConformite } from "@/lib/serveur/conformite";
 import { FormulaireAnalyse } from "./formulaire-analyse";
-
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Conformité programme (ADR 0039) : dépôt de documents officiels et rapports d'écart (brouillons).
 export default async function PageConformite({ searchParams }: PageProps<"/referent/conformite">) {
+  const dates = await formatsDuPays();
   const referent = await exigerReferent();
   const { documents, unites, rapports } = await espaceConformite(referent);
   const parametres = await searchParams;
@@ -63,7 +63,7 @@ export default async function PageConformite({ searchParams }: PageProps<"/refer
           <li key={d.id}>
             <strong>{d.titre}</strong> ({d.format === "pdf" ? "PDF" : "texte"},{" "}
             {d.declareOfficiel ? "déclaré officiel" : "non déclaré officiel"}) — {d.origine},{" "}
-            {formatDate.format(new Date(d.deposeLe))}
+            {dates.dateHeure(new Date(d.deposeLe))}
             {unites.length > 0 && (
               <FormulaireAnalyse document={d.id} titre={d.titre} unites={unites} />
             )}
@@ -79,7 +79,7 @@ export default async function PageConformite({ searchParams }: PageProps<"/refer
               {r.unite} — « {r.document} », version {r.version}
             </Link>{" "}
             — {r.statut === "brouillon" ? "à traiter" : "traité"},{" "}
-            {formatDate.format(new Date(r.creeLe))}
+            {dates.dateHeure(new Date(r.creeLe))}
           </li>
         ))}
       </ul>

@@ -5,17 +5,18 @@ import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { periodeDuPilote, rapportDeFin } from "@/lib/serveur/fin-pilote";
 import { versionDemandee } from "@/lib/serveur/semaine-pilote";
 import { enregistrerPeriode } from "./actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Rapport de fin de pilote (ADR 0084) : période saisie ici, puis les 5 questions sur toute la période (total et
 // semaine par semaine), questionnaire anonyme, critères signalés et décisions (version équipe). Imprimable.
 
-const formatJour = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
-const jour = (iso: string) => formatJour.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
 const PUBLICS: Record<string, string> = { eleve: "élèves", parent: "parents" };
 
 export default async function PageFinPilote({
   searchParams,
 }: PageProps<"/administration/fin-pilote">) {
+  const dates = await formatsDuPays();
+  const jour = dates.jour;
   const administrateur = await exigerAdministrateur();
   const parametres = await searchParams;
   const version = versionDemandee(parametres.version);
@@ -166,7 +167,7 @@ export default async function PageFinPilote({
                 <ul>
                   {r.alertes.map((a) => (
                     <li key={`${a.cree_le}-${a.resume}`}>
-                      {jour(a.cree_le)} — priorité {a.priorite} :{" "}
+                      {dates.jourDe(a.cree_le)} — priorité {a.priorite} :{" "}
                       {a.resume.replace(/^Critère de suspension du pilote : /, "")}
                     </li>
                   ))}
@@ -179,7 +180,7 @@ export default async function PageFinPilote({
                 <ul>
                   {r.journal.map((e) => (
                     <li key={`${e.cree_le}-${e.type}`}>
-                      {jour(e.cree_le)} — {libelleJournal(e.type)}
+                      {dates.jourDe(e.cree_le)} — {libelleJournal(e.type)}
                       {e.agent ? ` (${e.agent})` : ""} : {e.texte}
                     </li>
                   ))}

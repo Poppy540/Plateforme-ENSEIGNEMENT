@@ -9,6 +9,7 @@ import { LecteurVideo } from "../../../composants/lecteur-video";
 import { FormulaireDecisionContenu } from "../../formulaires-contenu";
 import { deciderSurVideo } from "./actions";
 import { FormulairePublication } from "./formulaire-publication";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 const LIBELLES = {
   a_relire: "À relire",
@@ -24,9 +25,9 @@ const CONTROLES: Record<string, string> = {
   lisibilite_ecran: "Lisibilité à l'écran",
   fidelite: "Fidélité au script",
 };
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "medium", timeStyle: "short" });
 
 export default async function PageVideoReferent({ params }: PageProps<"/referent/videos/[id]">) {
+  const dates = await formatsDuPays();
   const utilisateur = await exigerReferent();
   const { id } = await params;
   const v = await videoPourReferent(utilisateur, id);
@@ -40,7 +41,7 @@ export default async function PageVideoReferent({ params }: PageProps<"/referent
       </p>
       <p className="note">
         {v.unite} · script version {v.scriptVersion} · produite le{" "}
-        {formatDate.format(new Date(v.creeLe))}
+        {dates.dateHeure(new Date(v.creeLe))}
       </p>
       <h1>Vidéo : {v.chapitreTitre}</h1>
       <p>
@@ -121,7 +122,7 @@ export default async function PageVideoReferent({ params }: PageProps<"/referent
               {h.valideur ?? "?"}
             </>
           )}{" "}
-          le {formatDate.format(new Date(h.decideLe))}
+          le {dates.dateHeure(new Date(h.decideLe))}
           {h.commentaire && <> — « {h.commentaire} »</>}
         </p>
       ))}

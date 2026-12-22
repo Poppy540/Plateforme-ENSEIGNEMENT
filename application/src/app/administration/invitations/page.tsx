@@ -3,10 +3,10 @@ import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { invitationsReferents, optionsInvitation } from "@/lib/serveur/invitations";
 import { annuler } from "./actions";
 import { FormulaireInvitation } from "./formulaire-invitation";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Invitations des enseignants-référents (ADR 0066) : création, liste sans les codes, annulation.
 
-const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "short", timeStyle: "short" });
 const ETATS: Record<string, string> = {
   en_attente: "en attente",
   utilisee: "utilisée",
@@ -15,6 +15,7 @@ const ETATS: Record<string, string> = {
 };
 
 export default async function PageInvitations() {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const [options, invitations] = await Promise.all([
     optionsInvitation(administrateur),
@@ -56,8 +57,8 @@ export default async function PageInvitations() {
               {i.referent ? ` par ${i.referent}` : ""}
             </span>
             <span className="note">
-              Créée le {formatDate.format(i.cree_le)}
-              {i.etat === "en_attente" ? ` ; expire le ${formatDate.format(i.expire_le)}` : ""}
+              Créée le {dates.dateHeureCourte(i.cree_le)}
+              {i.etat === "en_attente" ? ` ; expire le ${dates.dateHeureCourte(i.expire_le)}` : ""}
             </span>
             {i.etat === "en_attente" && (
               <form action={annuler}>

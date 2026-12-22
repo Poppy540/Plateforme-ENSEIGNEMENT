@@ -4,6 +4,7 @@ import { CRITERES } from "@/lib/pilote/criteres";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { journalDuPilote, type EntreeJournal } from "@/lib/serveur/journal-pilote";
 import { noter } from "./actions";
+import { formatsDuPays } from "@/lib/serveur/affichage";
 
 // Journal du pilote (ADR 0081) : décisions du propriétaire, datées et tracées. Les suspensions et reprises
 // viennent des boutons de l'administration ; les points hebdomadaires et notes s'ajoutent ici.
@@ -18,13 +19,9 @@ const TYPES: Record<EntreeJournal["type"], string> = {
   decision_finale: "Décision finale",
 };
 const TITRES = new Map(CRITERES.map((c) => [c.code, c.titre]));
-const formatDate = new Intl.DateTimeFormat("fr-FR", {
-  dateStyle: "long",
-  timeStyle: "short",
-  timeZone: "UTC",
-});
 
 export default async function PageJournal({ searchParams }: PageProps<"/administration/journal">) {
+  const dates = await formatsDuPays();
   const administrateur = await exigerAdministrateur();
   const parametres = await searchParams;
   const entrees = await journalDuPilote(administrateur);
@@ -79,7 +76,7 @@ export default async function PageJournal({ searchParams }: PageProps<"/administ
               {TYPES[e.type]}
               {e.agent ? ` : ${e.agent}` : ""}
             </h3>
-            <p className="note">{formatDate.format(new Date(e.cree_le))} (UTC)</p>
+            <p className="note">{dates.dateHeureLongue(e.cree_le)}</p>
             {/* Une reprise est décrite par ses 4 points ci-dessous. */}
             {!e.cause && <p>{e.texte}</p>}
             {e.critere && <p>Critère : {TITRES.get(e.critere) ?? e.critere}</p>}
