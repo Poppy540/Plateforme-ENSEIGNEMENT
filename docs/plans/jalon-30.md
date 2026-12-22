@@ -1,6 +1,6 @@
 # Plan du Jalon 30 — pages élèves plus légères
 
-**Statut** : validé par le propriétaire le 2026-12-22 (piste choisie, ADR 0135). Prochaine étape : étape 1.
+**Statut** : validé par le propriétaire le 2026-12-22 (piste choisie, ADR 0135). Étape 1 faite : inventaire `docs/performance/inventaire-jalon-30.md` (le cadre fait plus de 90 % du poids ; trois allègements chiffrés : doublon de `Link` ~3 Ko sur 12 pages, préchargement des liens de retour ~2 Ko par lien, page d'erreur générale ~1 Ko ; gain attendu 4 à 6 Ko). Prochaine étape : étape 2.
 
 **Objectif** : regagner de la marge sous le budget des pages vues par les élèves, les parents et les visiteurs (160 Ko au premier chargement, ADR 0099), sans retirer aucune fonction. Ensuite, intégrer les mises à jour suivantes de Dependabot sans relever de budget.
 

@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-22 : Jalon 30, étape 1 faite — inventaire du poids des pages élèves (`docs/performance/inventaire-jalon-30.md`) : React et Next.js font plus de 90 % ; code de la plateforme 2 à 5 Ko par page ; trois allègements chiffrés (doublon de `Link`, liens de retour, page d'erreur générale), gain attendu 4 à 6 Ko.
 - 2026-12-22 : Jalon 30 planifié — pages élèves plus légères (plan `docs/plans/jalon-30.md`, ADR 0135) : inventaire, allègements, mises à jour n° 22 et 23, demande de fusion.
 - 2026-12-22 : Jalon 29 terminé — demande n° 21 fusionnée par le propriétaire (`13a8a98`), `main` vert, branche repartie de `main`. Dependabot : n° 19 et 20 fermées, n° 22 (CodeQL 4.39.7) et 23 (Next.js 16.5.2 et 3 autres) ouvertes, à traiter au prochain passage.
 - 2026-12-22 : Jalon 29, étape 3 commencée — bilan `docs/bilans/jalon-29.md`, demande de fusion vers `main`.
