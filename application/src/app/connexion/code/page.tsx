@@ -22,7 +22,9 @@ export default async function PageCode() {
       )}
       <FormulaireCode />
       <p>
-        <Link href="/connexion">Changer de numéro</Link>
+        <Link prefetch={false} href="/connexion">
+          Changer de numéro
+        </Link>
       </p>
     </main>
   );

@@ -14,7 +14,9 @@ export default async function PageUnite({ params }: PageProps<"/catalogue/[unite
   return (
     <main className="conteneur">
       <p>
-        <Link href="/catalogue">← Mes cours</Link>
+        <Link prefetch={false} href="/catalogue">
+          ← Mes cours
+        </Link>
       </p>
       <h1>
         {page.matiere} — {page.niveau}

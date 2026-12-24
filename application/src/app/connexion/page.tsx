@@ -14,7 +14,9 @@ export default async function PageConnexion() {
       <p>Tu reçois un code par SMS. Pas de mot de passe à retenir.</p>
       <FormulaireConnexion />
       <p>
-        <Link href="/aide">Aide et questions fréquentes</Link>
+        <Link prefetch={false} href="/aide">
+          Aide et questions fréquentes
+        </Link>
       </p>
     </main>
   );

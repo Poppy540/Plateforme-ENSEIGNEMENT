@@ -17,7 +17,9 @@ export default async function PagePlan() {
   return (
     <main className="conteneur">
       <p>
-        <Link href="/espace">← Mon espace</Link>
+        <Link prefetch={false} href="/espace">
+          ← Mon espace
+        </Link>
       </p>
       <BandeauHorsLigne locale={locale} />
       <h1>Mon plan de révision</h1>

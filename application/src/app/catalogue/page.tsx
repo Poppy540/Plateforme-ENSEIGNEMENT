@@ -16,7 +16,9 @@ export default async function PageCatalogue({ searchParams }: PageProps<"/catalo
   return (
     <main className="conteneur">
       <p>
-        <Link href="/espace">← Mon espace</Link>
+        <Link prefetch={false} href="/espace">
+          ← Mon espace
+        </Link>
       </p>
       <h1>
         {page.estSaClasse ? "Mes cours" : "Cours"} — {page.niveau.libelle}

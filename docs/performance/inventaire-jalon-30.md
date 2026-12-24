@@ -4,6 +4,14 @@
 
 Budget des pages vues par les élèves, les parents et les visiteurs : **160 Ko** au premier chargement (ADR 0099). Les plus lourdes, `/aide` et la leçon, pèsent **158 Ko**.
 
+> **Correctif après mesure (étape 2, ADR 0136).** Cet inventaire a lu les fichiers annoncés par la construction (`route-bundle-stats.json`). Le navigateur ne télécharge pas toujours ces fichiers : la mesure réelle, dans le navigateur, fait foi.
+>
+> - **A** ne gagne que sur les pages qui n'utilisent pas `Link` elles-mêmes : environ 4 Ko sur `/hors-ligne` et les trois pages des parents. Sur les autres pages, le doublon n'était pas réellement téléchargé.
+> - **B** gagne bien 2 Ko par lien.
+> - **C** ne gagne rien : les éléments de la page d'erreur de Next.js restent dans le fichier de React.
+>
+> Résultats chiffrés : ADR 0136.
+
 ## 1. De quoi est fait le poids d'une page
 
 Exemple : la leçon (`/catalogue/<unité>/<chapitre>`), 158 Ko.

@@ -39,7 +39,9 @@ export default async function PageQuiz({
   return (
     <main className="conteneur">
       <p>
-        <Link href={`/catalogue/${unite}/${chapitre}`}>← {contexte.chapitreTitre}</Link>
+        <Link prefetch={false} href={`/catalogue/${unite}/${chapitre}`}>
+          ← {contexte.chapitreTitre}
+        </Link>
       </p>
       <h1>Quiz : {contexte.chapitreTitre}</h1>
       <p className="note">

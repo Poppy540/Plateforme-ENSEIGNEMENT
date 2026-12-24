@@ -26,7 +26,9 @@ export default async function PageMesDonnees() {
   return (
     <main className="conteneur">
       <p>
-        <Link href={retour}>← {libelleRetour}</Link>
+        <Link prefetch={false} href={retour}>
+          ← {libelleRetour}
+        </Link>
       </p>
       <h1>Mes données</h1>
       {equipe ? (

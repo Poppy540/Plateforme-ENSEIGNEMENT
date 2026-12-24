@@ -17,10 +17,14 @@ export default async function PageInscription() {
       <FormulaireInscription options={await optionsInscription()} />
       <p className="note">
         Vous êtes enseignant-référent ?{" "}
-        <Link href="/referent/activer">Activer votre accès avec votre code</Link>
+        <Link prefetch={false} href="/referent/activer">
+          Activer votre accès avec votre code
+        </Link>
       </p>
       <p>
-        <Link href="/aide">Besoin d&apos;aide pour t&apos;inscrire ?</Link>
+        <Link prefetch={false} href="/aide">
+          Besoin d&apos;aide pour t&apos;inscrire ?
+        </Link>
       </p>
     </main>
   );

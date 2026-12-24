@@ -11,7 +11,9 @@ export default async function PageQuestionnaire() {
   return (
     <main className="conteneur">
       <p>
-        <Link href="/espace">← Mon espace</Link>
+        <Link prefetch={false} href="/espace">
+          ← Mon espace
+        </Link>
       </p>
       <h1>Ton avis sur la plateforme</h1>
       <p className="note">
