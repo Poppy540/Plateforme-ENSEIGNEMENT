@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { invitationsReferents, optionsInvitation } from "@/lib/serveur/invitations";
 import { annuler } from "./actions";
 import { FormulaireInvitation } from "./formulaire-invitation";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Inviter un enseignant-référent" };
 
 // Invitations des enseignants-référents (ADR 0066) : création, liste sans les codes, annulation.
 

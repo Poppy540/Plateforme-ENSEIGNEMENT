@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Correction } from "@/lib/agents/evaluateur/correction";
@@ -5,6 +6,8 @@ import { exigerEleveActif } from "@/lib/serveur/acces-eleve";
 import { CONTESTATIONS_MAX, quizPourEleve } from "@/lib/serveur/evaluateur";
 import { contexteChapitre } from "@/lib/serveur/professeur";
 import { FormulaireContestation, FormulaireQuizEleve } from "./formulaires";
+
+export const metadata: Metadata = { title: "Quiz du chapitre" };
 
 const RESULTATS = {
   juste: "Juste",

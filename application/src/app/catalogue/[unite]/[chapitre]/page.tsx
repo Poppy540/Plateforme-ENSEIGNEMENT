@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigerEleveActif } from "@/lib/serveur/acces-eleve";
@@ -11,6 +12,8 @@ import { leconDuChapitre } from "@/lib/serveur/lecons";
 import { contexteChapitre, echangesDuChapitre, nomProfesseur } from "@/lib/serveur/professeur";
 import { cleHorsLigne } from "@/lib/serveur/cle-hors-ligne";
 import { Conversation } from "./conversation";
+
+export const metadata: Metadata = { title: "Chapitre" };
 
 export default async function PageChapitre({ params }: PageProps<"/catalogue/[unite]/[chapitre]">) {
   const utilisateur = await exigerEleveActif();

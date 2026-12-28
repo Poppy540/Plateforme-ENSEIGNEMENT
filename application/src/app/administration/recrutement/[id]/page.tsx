@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
@@ -6,6 +7,8 @@ import { annuler, approuver, changerStatut, supprimer } from "../actions";
 import { FormulaireEnvoi, FormulaireTache } from "../formulaires";
 import { ADEQUATIONS, NATURES, STATUTS_CANDIDAT, STATUTS_MESSAGE } from "../libelles";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Fiche candidat" };
 
 // Fiche d'un candidat : tâches de l'agent, approbation (empreinte du texte affiché), envoi simulé, décisions.
 export default async function PageCandidat({

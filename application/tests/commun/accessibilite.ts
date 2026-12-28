@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { devices, type Browser, type Page } from "@playwright/test";
+import { identite } from "../../src/lib/identite";
 import type { Etat, PageOuverte } from "./pages-plateforme";
 
 // Vérifications d'accessibilité d'une page (Jalon 31 ; ADR 0139), au-delà de l'audit automatique du Jalon 7
@@ -35,11 +36,13 @@ async function ouvrir(browser: Browser, chemin: string, etat: Etat | undefined, 
   return { contexte, page };
 }
 
-/** Titre, langue, un seul titre principal, un repère principal. */
-async function structure(page: Page, nom: string): Promise<string[]> {
+/** Titre d'onglet propre à la page, langue, un seul titre principal, un repère principal. */
+async function structure(page: Page, nom: string, chemin: string): Promise<string[]> {
   const ecarts: string[] = [];
   const titre = await page.title();
   if (!titre.trim()) ecarts.push(`${nom} — la page n'a pas de titre (onglet)`);
+  else if (chemin !== "/" && titre === identite.nom)
+    ecarts.push(`${nom} — titre d'onglet générique « ${titre} » : la page doit avoir le sien`);
   const langue = await page.locator("html").getAttribute("lang");
   if (!langue) ecarts.push(`${nom} — la langue de la page n'est pas déclarée`);
   const h1 = await page.locator("h1").count();
@@ -134,7 +137,7 @@ export async function verifierAccessibilite(browser: Browser, p: PageOuverte): P
   const clair = await ouvrir(browser, p.chemin, p.etat);
   const audit = await new AxeBuilder({ page: clair.page }).withTags(NORMES).analyze();
   ecarts.push(...decrireViolations(p.nom, "clair", audit.violations));
-  ecarts.push(...(await structure(clair.page, p.nom)));
+  ecarts.push(...(await structure(clair.page, p.nom, p.chemin)));
   ecarts.push(...(await clavier(clair.page, p.nom)));
   await clair.contexte.close();
 

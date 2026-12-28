@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigerEleveActif } from "@/lib/serveur/acces-eleve";
 import { unite } from "@/lib/serveur/catalogue";
+
+export const metadata: Metadata = { title: "Chapitres de la matière" };
 
 const LIBELLES_STATUT = { a_voir: "À voir", en_cours: "En cours", termine: "Terminé" } as const;
 

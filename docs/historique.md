@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-28 : Jalon 31, étape 2 faite — un titre d'onglet par page (47 pages) avec test de garde ; erreurs de connexion reliées au champ ; accessibilité de toutes les pages vérifiée à chaque contrôle (audit, mode sombre, clavier, 320 px), 0 écart ; poids inchangés (ADR 0139).
 - 2026-12-28 : Jalon 31, étape 1 faite — revue d'accessibilité des 41 pages (`docs/accessibilite/revue-jalon-31.md`) : aucune violation de l'audit, en mode clair comme sombre, ni au clavier, ni à 320 px ; 4 écarts à corriger, dont les titres d'onglet identiques sur toutes les pages.
 - 2026-12-28 : Jalon 31 planifié — accessibilité revue (plan `docs/plans/jalon-31.md`, ADR 0138) : revue de ce que l'audit automatique ne voit pas, corrections et tests, entretien, demande de fusion.
 - 2026-12-28 : Jalon 30 terminé — demande n° 25 fusionnée par le propriétaire (`5185119`), `main` vert, branche repartie de `main`. Dependabot : n° 22 et 24 fermées, n° 26 (Vite 8.4.5) ouverte, à traiter au prochain passage.

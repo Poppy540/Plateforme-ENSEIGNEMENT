@@ -16,9 +16,12 @@ export function FormulaireConnexion() {
         autoComplete="tel"
         placeholder="+ indicatif du pays, puis le numéro"
         required
+        // Erreur reliée au champ (WCAG 3.3.1 ; ADR 0139) : le lecteur d'écran la redit en revenant sur le champ.
+        aria-invalid={etat?.erreur ? true : undefined}
+        aria-describedby={etat?.erreur ? "erreur-identifiant" : undefined}
       />
       {etat?.erreur && (
-        <p role="alert" className="erreur">
+        <p id="erreur-identifiant" role="alert" className="erreur">
           {etat.erreur}
         </p>
       )}

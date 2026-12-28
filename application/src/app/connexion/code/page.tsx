@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { masquer } from "@/lib/identifiants";
 import { modeAuthentification } from "@/lib/serveur/configuration";
 import { identifiantEnCours } from "@/lib/serveur/connexion-en-cours";
 import { FormulaireCode } from "./formulaire-code";
+
+export const metadata: Metadata = { title: "Entre ton code" };
 
 export default async function PageCode() {
   const identifiant = await identifiantEnCours();

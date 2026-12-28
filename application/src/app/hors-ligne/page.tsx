@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { reglagesAffichage } from "@/lib/serveur/affichage";
 import { ChapitresGardes } from "../composants/hors-ligne";
+
+export const metadata: Metadata = { title: "Pas de connexion" };
 
 // Page servie par le service worker quand le réseau manque et que la page demandée n'est pas enregistrée.
 export default async function PageHorsLigne() {

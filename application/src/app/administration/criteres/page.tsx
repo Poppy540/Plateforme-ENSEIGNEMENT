@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { synthese, type CritereEvalue, type EtatCritere, type Niveau } from "@/lib/pilote/criteres";
@@ -6,6 +7,8 @@ import { criteresDuPilote } from "@/lib/serveur/criteres-pilote";
 import { declarer, lever } from "./actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
 import type { FormatsDates } from "@/lib/dates";
+
+export const metadata: Metadata = { title: "Critères de suspension" };
 
 // Critères de suspension et d'arrêt du pilote (ADR 0080) : calculés par la plateforme quand la base le permet,
 // sinon déclarés par le propriétaire. La plateforme signale, le propriétaire décide.

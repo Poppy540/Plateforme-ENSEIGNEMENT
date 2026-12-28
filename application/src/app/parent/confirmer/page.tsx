@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { accepterInscription } from "./actions";
+
+export const metadata: Metadata = { title: "Accord d'inscription" };
 
 // Le lien ouvre cette page ; l'accord n'est enregistré qu'au clic sur le bouton (pas à la simple ouverture).
 export default async function PageConfirmationParent({

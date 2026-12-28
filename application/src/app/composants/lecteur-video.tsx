@@ -99,7 +99,7 @@ export function LecteurVideo({
           </select>
         </label>{" "}
         <span className="note">
-          Durée : {formaterDuree(dureeSecondes)}· la vidéo ne se charge qu&apos;au lancement.
+          Durée : {formaterDuree(dureeSecondes)} · la vidéo ne se charge qu&apos;au lancement.
           {simulation && " Vidéo simulée (aucun fournisseur vidéo choisi)."}
         </span>
       </figcaption>

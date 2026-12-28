@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { exigerAccesEleves } from "@/lib/serveur/disponibilite";
 import { aUnProfil, optionsInscription } from "@/lib/serveur/requetes";
 import { utilisateurConnecte } from "@/lib/serveur/session";
 import { FormulaireInscription } from "./formulaire-inscription";
+
+export const metadata: Metadata = { title: "Inscription" };
 
 export default async function PageInscription() {
   const utilisateur = await utilisateurConnecte();

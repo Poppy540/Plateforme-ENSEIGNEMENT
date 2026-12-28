@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { seDeconnecter } from "../connexion/actions";
 import { FormulaireDeconnexion } from "../composants/hors-ligne";
@@ -11,6 +12,8 @@ import { videosPourTableau } from "@/lib/serveur/videos";
 import { accueilVu, chapitresPiloteDuReferent } from "@/lib/serveur/pilote";
 import { commencer } from "./accueil/actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Espace enseignant-référent" };
 
 // Liens sans préchargement (Jalon 26, ADR 0124) : la page liée se charge au clic, rien d'avance.
 

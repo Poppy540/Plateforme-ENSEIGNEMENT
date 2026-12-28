@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { estSimulee, sourcesLecture } from "@/lib/production-video/lecture";
@@ -10,6 +11,8 @@ import { FormulaireDecisionContenu } from "../../formulaires-contenu";
 import { deciderSurVideo } from "./actions";
 import { FormulairePublication } from "./formulaire-publication";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Vidéo à relire" };
 
 const LIBELLES = {
   a_relire: "À relire",

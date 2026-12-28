@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
@@ -9,6 +10,8 @@ import { FormulaireLien } from "./formulaire-lien";
 import { FormulaireQuiz } from "./formulaire-quiz";
 import { FormulaireScript } from "./formulaire-script";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Chapitre à relire" };
 
 const LIBELLES = { a_valider: "À valider", valide: "Validé", rejete: "Rejeté" } as const;
 const LIBELLES_SCRIPT = { brouillon: "brouillon", valide: "validé", rejete: "rejeté" } as const;

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { decompteCloture, type EtatGeste, type GesteEvalue } from "@/lib/pilote/cloture";
@@ -6,6 +7,8 @@ import { clotureDuPilote } from "@/lib/serveur/cloture-pilote";
 import { cocher, decider, decocher } from "./actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
 import type { FormatsDates } from "@/lib/dates";
+
+export const metadata: Metadata = { title: "Clôture du pilote" };
 
 // Clôture du pilote (ADR 0085) : gestes vérifiés par la plateforme ou cochés avec une preuve, décision finale
 // notée au journal du pilote. Rien n'est supprimé ici (sort des données : étape suivante, simulation seulement).

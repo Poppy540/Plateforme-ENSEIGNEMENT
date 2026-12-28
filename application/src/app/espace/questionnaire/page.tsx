@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { FormulaireQuestionnaire } from "../../composants/formulaire-questionnaire";
 import { exigerEleveActif } from "@/lib/serveur/acces-eleve";
 import { questionnairePourEleve } from "@/lib/serveur/mesures";
 import { repondre } from "./actions";
+
+export const metadata: Metadata = { title: "Ton avis sur la plateforme" };
 
 // Questionnaire anonyme du pilote (ADR 0052), proposé une fois par version.
 export default async function PageQuestionnaire() {

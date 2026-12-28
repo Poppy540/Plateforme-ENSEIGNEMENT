@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { chapitresUnitePilote, unitesPourPilote } from "@/lib/serveur/pilote";
 import { enregistrer } from "./actions";
+
+export const metadata: Metadata = { title: "Chapitres du pilote" };
 
 // Chapitres du pilote (ADR 0070) : choisis ici par le propriétaire, montrés en tête de l'espace du référent.
 

@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { seDeconnecter } from "../connexion/actions";
 import { FormulaireDeconnexion } from "../composants/hors-ligne";
 import { accesElevesOuvert } from "@/lib/serveur/disponibilite";
 import { utilisateurConnecte } from "@/lib/serveur/session";
+
+export const metadata: Metadata = { title: "Momentanément indisponible" };
 
 // Accès des élèves fermé par l'administration (ADR 0034) : message neutre, sans motif ; les droits sur les
 // données restent exerçables.

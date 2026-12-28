@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { rapportPourParent } from "@/lib/serveur/rapports-parents";
 import { FormulaireQuestionnaire } from "../../composants/formulaire-questionnaire";
 import { questionnairePourParent } from "@/lib/serveur/mesures";
 import { repondreQuestionnaire } from "./actions";
 import { ActionsParent } from "./formulaires";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Rapport de progression" };
 
 function Liste({ titre, elements }: { titre: string; elements: string[] }) {
   if (elements.length === 0) return null;

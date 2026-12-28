@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { seDeconnecter } from "../connexion/actions";
@@ -12,6 +13,8 @@ import { exigerAccesEleves } from "@/lib/serveur/disponibilite";
 import { noterActivite } from "@/lib/serveur/mes-donnees";
 import { questionnairePourEleve } from "@/lib/serveur/mesures";
 import { utilisateurConnecte } from "@/lib/serveur/session";
+
+export const metadata: Metadata = { title: "Mon espace" };
 
 export default async function PageEspace() {
   const utilisateur = await utilisateurConnecte();

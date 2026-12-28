@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BandeauHorsLigne } from "@/app/composants/hors-ligne";
 import { exigerEleveActif } from "@/lib/serveur/acces-eleve";
@@ -6,6 +7,8 @@ import { planDeLEleve } from "@/lib/serveur/tuteur";
 import { retirerRapports } from "./actions";
 import { FormulairePlan, FormulairePreferences, FormulaireRapports } from "./formulaires";
 import { formatsDuPays, reglagesAffichage } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Mon plan de révision" };
 
 export default async function PagePlan() {
   const eleve = await exigerEleveActif();

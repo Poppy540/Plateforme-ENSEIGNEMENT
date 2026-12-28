@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { espaceConformite } from "@/lib/serveur/conformite";
 import { FormulaireAnalyse } from "./formulaire-analyse";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Conformité au programme officiel" };
 
 // Conformité programme (ADR 0039) : dépôt de documents officiels et rapports d'écart (brouillons).
 export default async function PageConformite({ searchParams }: PageProps<"/referent/conformite">) {

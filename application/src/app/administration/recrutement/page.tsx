@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { listeCandidats, referentielsRecrutement } from "@/lib/serveur/recrutement";
 import { FormulaireCandidat } from "./formulaires";
 import { ADEQUATIONS, STATUTS_CANDIDAT } from "./libelles";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Recrutement des enseignants-référents" };
 
 // Pipeline de recrutement des enseignants-référents (ADR 0010, 0040) : le propriétaire décide de tout.
 export default async function PageRecrutement({

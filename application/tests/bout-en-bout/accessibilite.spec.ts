@@ -59,10 +59,15 @@ test("visiteur : accueil, connexion, code, aide, hors ligne, indisponible, page 
   await page.getByLabel("Ton numéro de téléphone").fill("pas un numéro");
   await page.getByRole("button", { name: "Recevoir un code" }).click();
   await expect(page.locator(".erreur")).toBeVisible();
+  // L'erreur est reliée au champ : marqué invalide, le message lui sert de description (Jalon 31, ADR 0139).
+  const champ = page.getByLabel("Ton numéro de téléphone");
+  await expect(champ).toHaveAttribute("aria-invalid", "true");
+  await expect(champ).toHaveAccessibleDescription(await page.locator(".erreur").innerText());
   await auditer(page, "connexion en erreur");
   await page.getByLabel("Ton numéro de téléphone").fill(ELEVE);
   await page.getByRole("button", { name: "Recevoir un code" }).click();
   await expect(page.getByRole("heading", { name: "Entre ton code" })).toBeVisible();
+  await expect(page).toHaveTitle("Entre ton code · Plateforme d'enseignement");
   await auditer(page, "code");
 });
 

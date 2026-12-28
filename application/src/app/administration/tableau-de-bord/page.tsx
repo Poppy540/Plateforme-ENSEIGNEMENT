@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LIBELLES_PHASE, type Phase } from "@/lib/pilote/tableau-de-bord";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
@@ -5,6 +6,8 @@ import { decompteAttentes } from "@/lib/pilote/attentes";
 import { attentesDuProprietaire } from "@/lib/serveur/attentes-proprietaire";
 import { tableauDeBord } from "@/lib/serveur/tableau-de-bord";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Tableau de bord du pilote" };
 
 // Tableau de bord du pilote (ADR 0088) : phase, décompte de chaque phase et prochaine action. Ne fait que lire
 // les autres pages (conditions, critères, semaine, clôture), qui restent la référence.

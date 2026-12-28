@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { libelleJournal } from "@/lib/pilote/semaine";
@@ -6,6 +7,8 @@ import { periodeDuPilote, rapportDeFin } from "@/lib/serveur/fin-pilote";
 import { versionDemandee } from "@/lib/serveur/semaine-pilote";
 import { enregistrerPeriode } from "./actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Rapport de fin de pilote" };
 
 // Rapport de fin de pilote (ADR 0084) : période saisie ici, puis les 5 questions sur toute la période (total et
 // semaine par semaine), questionnaire anonyme, critères signalés et décisions (version équipe). Imprimable.

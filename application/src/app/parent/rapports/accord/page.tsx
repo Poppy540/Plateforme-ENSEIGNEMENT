@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { accepterRapports } from "./actions";
+
+export const metadata: Metadata = { title: "Accord pour les rapports" };
 
 // Le lien ouvre cette page ; l'accord n'est enregistré qu'au clic sur le bouton (pas à la simple ouverture).
 export default async function PageAccordRapports({
