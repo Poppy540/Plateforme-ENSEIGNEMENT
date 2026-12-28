@@ -30,6 +30,7 @@ Objectif (plan validé, ADR 0138) : que chaque page soit utilisable par un élè
 - **L'application était déjà en bon état** grâce au travail du Jalon 7 (ADR 0054). La revue n'a trouvé aucune violation de l'audit, aucun contraste insuffisant en mode sombre, aucun débordement à 320 px et aucun piège au clavier. Les écarts trouvés étaient ceux qu'un audit automatique ne voit pas : titres d'onglet, lien entre une erreur et son champ.
 - **Une fausse alerte a été écartée** : Tab parcourt le jour, le mois puis l'année d'un champ de date, et cela ressemblait à un piège.
 - **Les deux vérifications de toutes les pages ne pouvaient pas tourner séparément.** La première validait le chapitre fictif, et la seconde ne trouvait plus le bouton de validation : 15 minutes perdues puis un échec. Elles partagent maintenant un seul parcours, et le contrôle complet reste sous 9 minutes.
+- **Un test ancien échouait au hasard** sur GitHub (`exploitation.spec.ts`, agent suspendu au-delà du plafond de coût). Il tapait la seconde question avant le retour de la première ; React vidait alors le formulaire et la question partait vide. Le test attend maintenant la réponse : c'était un défaut du test, pas de l'application.
 - **Poids** : inchangés, à l'arrondi près (`/espace` 155 → 156 Ko sur 160, pour son titre).
 
 ## 4. Ce que vérifient les tests
