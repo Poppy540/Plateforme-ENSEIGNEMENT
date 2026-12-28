@@ -10,12 +10,12 @@ Objectif (plan validé, ADR 0135) :
 - intégrer les mises à jour suivantes de Dependabot ;
 - amener le tout dans `main` par une demande de fusion que vous fusionnez.
 
-| Étape du plan                 | État         | Remarque                                                                                              |
-| ----------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| 1. Ce qui pèse                | **Faite**    | Inventaire `docs/performance/inventaire-jalon-30.md`, corrigé après mesure à l'étape 2.               |
-| 2. Allègements                | **Faite**    | ADR 0136. Pages élèves −2 à −7 Ko ; la plus lourde 158 → 156 Ko. Aucun budget relevé.                 |
-| 3. Mises à jour suivantes     | **Faite**    | ADR 0137. CodeQL 4.39.7, Next.js 16.5.3, bibliothèque Anthropic 1.23.0 et 4 autres ; poids inchangés. |
-| 4. Demande de fusion et bilan | **En cours** | Demande de fusion vers `main` ouverte ; à fusionner par vous.                                         |
+| Étape du plan                 | État      | Remarque                                                                                                                                                                                         |
+| ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Ce qui pèse                | **Faite** | Inventaire `docs/performance/inventaire-jalon-30.md`, corrigé après mesure à l'étape 2.                                                                                                          |
+| 2. Allègements                | **Faite** | ADR 0136. Pages élèves −2 à −7 Ko ; la plus lourde 158 → 156 Ko. Aucun budget relevé.                                                                                                            |
+| 3. Mises à jour suivantes     | **Faite** | ADR 0137. CodeQL 4.39.7, Next.js 16.5.3, bibliothèque Anthropic 1.23.0 et 4 autres ; poids inchangés.                                                                                            |
+| 4. Demande de fusion et bilan | **Faite** | [Poppy540/Plateforme-ENSEIGNEMENT#25](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/25), **fusionnée par vous** le 2026-12-28 (`5185119`) ; `main` vert ; branche repartie de `main`. |
 
 ## 2. Ce qui a changé
 
@@ -55,7 +55,6 @@ Objectif (plan validé, ADR 0135) :
 
 **Nouveau** :
 
-- **Relire puis fusionner vous-même la demande de fusion du jalon.**
-- **Ne pas fusionner les demandes n° 22 et 24 de Dependabot** : leur contenu arrive dans `main` par la demande du jalon. Dependabot les fermera ensuite de lui-même.
+- **Demande de Dependabot : ne pas la fusionner directement.** Les n° 22 et 24 sont fermées. Dependabot a déjà ouvert [Poppy540/Plateforme-ENSEIGNEMENT#26](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/26) (Vite 8.4.5, un correctif). Elle sera traitée au prochain passage de mises à jour.
 
 Le reste est dans [Ce qui vous attend](../attentes-proprietaire.md), par urgence. D'abord : le juriste, la lettre de demande du curriculum, le premier référent, la relecture des deux skills, la clé API et l'accord sur le coût, les réglages de GitHub.

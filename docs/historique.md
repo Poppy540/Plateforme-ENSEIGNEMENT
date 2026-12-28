@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-28 : Jalon 30 terminé — demande n° 25 fusionnée par le propriétaire (`5185119`), `main` vert, branche repartie de `main`. Dependabot : n° 22 et 24 fermées, n° 26 (Vite 8.4.5) ouverte, à traiter au prochain passage.
 - 2026-12-28 : Jalon 30, étape 4 commencée — bilan `docs/bilans/jalon-30.md`, demande de fusion vers `main`.
 - 2026-12-28 : Jalon 30, étape 3 faite — CodeQL 4.39.7 ; Next.js 16.5.3, bibliothèque Anthropic 1.23.0, Playwright 1.66.1, types de React 19.3.4, eslint-config-next 16.5.3, Vite 8.4.4 ; aucune modification du code ; poids inchangés ; contrôle complet 11 / 11 ; tests simulés des agents inchangés (ADR 0137).
 - 2026-12-24 : Jalon 30, étape 2 faite — page introuvable sans `Link`, liens de retour et secondaires des pages élèves sans préchargement ; page d'erreur générale et réglage expérimental de Turbopack essayés puis écartés ; pages élèves −2 à −7 Ko, la plus lourde 158 → 156 Ko ; contrôle complet 11 / 11 (ADR 0136).
