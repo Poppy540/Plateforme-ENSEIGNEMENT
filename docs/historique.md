@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-28 : Jalon 32 planifié — revue de sécurité des Jalons 25 à 31 (plan `docs/plans/jalon-32.md`, ADR 0141) : revue, corrections et garde-fous, décisions s'il y en a, demande de fusion.
 - 2026-12-28 : Jalon 31 terminé — demande n° 27 fusionnée par le propriétaire (`2221235`), `main` vert (dont la simulation des agents), branche repartie de `main` ; Dependabot n° 26 fermée.
 - 2026-12-28 : Jalon 31, étape 4 commencée — bilan `docs/bilans/jalon-31.md`, demande de fusion vers `main`.
 - 2026-12-28 : Jalon 31, étape 3 faite — Vite 8.4.5 ; tests simulés des 8 agents lancés sur GitHub à chaque changement de dépendances et comparés aux non-conformes attendus (ADR 0140).
