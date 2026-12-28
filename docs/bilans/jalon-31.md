@@ -6,12 +6,12 @@
 
 Objectif (plan validé, ADR 0138) : que chaque page soit utilisable par un élève qui voit mal, qui navigue au clavier, qui utilise un lecteur d'écran ou qui agrandit le texte sur un petit téléphone. Puis le garder par des tests.
 
-| Étape du plan                 | État         | Remarque                                                                                            |
-| ----------------------------- | ------------ | --------------------------------------------------------------------------------------------------- |
-| 1. Revue                      | **Faite**    | `docs/accessibilite/revue-jalon-31.md` : 41 pages vérifiées, 4 écarts.                              |
-| 2. Corrections et tests       | **Faite**    | ADR 0139. Les 4 écarts corrigés ; toutes les pages vérifiées à chaque contrôle, 0 écart.            |
-| 3. Entretien                  | **Faite**    | ADR 0140. Vite 8.4.5 ; tests simulés des agents sur GitHub après chaque mise à jour de dépendances. |
-| 4. Demande de fusion et bilan | **En cours** | Demande de fusion vers `main` ouverte ; à fusionner par vous.                                       |
+| Étape du plan                 | État      | Remarque                                                                                                                                                                                         |
+| ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Revue                      | **Faite** | `docs/accessibilite/revue-jalon-31.md` : 41 pages vérifiées, 4 écarts.                                                                                                                           |
+| 2. Corrections et tests       | **Faite** | ADR 0139. Les 4 écarts corrigés ; toutes les pages vérifiées à chaque contrôle, 0 écart.                                                                                                         |
+| 3. Entretien                  | **Faite** | ADR 0140. Vite 8.4.5 ; tests simulés des agents sur GitHub après chaque mise à jour de dépendances.                                                                                              |
+| 4. Demande de fusion et bilan | **Faite** | [Poppy540/Plateforme-ENSEIGNEMENT#27](https://github.com/Poppy540/Plateforme-ENSEIGNEMENT/pull/27), **fusionnée par vous** le 2026-12-28 (`2221235`) ; `main` vert ; branche repartie de `main`. |
 
 ## 2. Ce qui a changé
 
@@ -62,8 +62,7 @@ Objectif (plan validé, ADR 0138) : que chaque page soit utilisable par un élè
 
 **Nouveau** :
 
-- **Relire puis fusionner vous-même la demande de fusion du jalon.**
-- **Ne pas fusionner la demande n° 26 de Dependabot** : son contenu arrive par la demande du jalon, et Dependabot la fermera ensuite de lui-même.
+- Demande du jalon fusionnée ; la n° 26 de Dependabot est fermée. Aucune demande ouverte.
 - **Pendant le pilote** : l'essai avec un lecteur d'écran est déjà dans [Ce qui vous attend](../attentes-proprietaire.md). Si possible, le faire faire par une personne qui utilise TalkBack tous les jours.
 
 Le reste est dans [Ce qui vous attend](../attentes-proprietaire.md), par urgence. D'abord : le juriste, la lettre de demande du curriculum, le premier référent, la relecture des deux skills, la clé API et l'accord sur le coût, les réglages de GitHub.
