@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-28 : Jalon 30, étape 4 commencée — bilan `docs/bilans/jalon-30.md`, demande de fusion vers `main`.
 - 2026-12-28 : Jalon 30, étape 3 faite — CodeQL 4.39.7 ; Next.js 16.5.3, bibliothèque Anthropic 1.23.0, Playwright 1.66.1, types de React 19.3.4, eslint-config-next 16.5.3, Vite 8.4.4 ; aucune modification du code ; poids inchangés ; contrôle complet 11 / 11 ; tests simulés des agents inchangés (ADR 0137).
 - 2026-12-24 : Jalon 30, étape 2 faite — page introuvable sans `Link`, liens de retour et secondaires des pages élèves sans préchargement ; page d'erreur générale et réglage expérimental de Turbopack essayés puis écartés ; pages élèves −2 à −7 Ko, la plus lourde 158 → 156 Ko ; contrôle complet 11 / 11 (ADR 0136).
 - 2026-12-22 : Jalon 30, étape 1 faite — inventaire du poids des pages élèves (`docs/performance/inventaire-jalon-30.md`) : React et Next.js font plus de 90 % ; code de la plateforme 2 à 5 Ko par page ; trois allègements chiffrés (doublon de `Link`, liens de retour, page d'erreur générale), gain attendu 4 à 6 Ko.
