@@ -24,7 +24,9 @@ export default async function Accueil({ searchParams }: PageProps<"/">) {
         </Link>
       </p>
       <p>
-        <Link href="/aide">Aide et questions fréquentes</Link>
+        <Link prefetch={false} href="/aide">
+          Aide et questions fréquentes
+        </Link>
       </p>
       <p className="note">Version de développement : données fictives uniquement.</p>
     </main>

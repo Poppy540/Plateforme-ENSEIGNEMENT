@@ -81,6 +81,12 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-28 : Jalon 30, étape 4 commencée — bilan `docs/bilans/jalon-30.md`, demande de fusion vers `main`.
+- 2026-12-28 : Jalon 30, étape 3 faite — CodeQL 4.39.7 ; Next.js 16.5.3, bibliothèque Anthropic 1.23.0, Playwright 1.66.1, types de React 19.3.4, eslint-config-next 16.5.3, Vite 8.4.4 ; aucune modification du code ; poids inchangés ; contrôle complet 11 / 11 ; tests simulés des agents inchangés (ADR 0137).
+- 2026-12-24 : Jalon 30, étape 2 faite — page introuvable sans `Link`, liens de retour et secondaires des pages élèves sans préchargement ; page d'erreur générale et réglage expérimental de Turbopack essayés puis écartés ; pages élèves −2 à −7 Ko, la plus lourde 158 → 156 Ko ; contrôle complet 11 / 11 (ADR 0136).
+- 2026-12-22 : Jalon 30, étape 1 faite — inventaire du poids des pages élèves (`docs/performance/inventaire-jalon-30.md`) : React et Next.js font plus de 90 % ; code de la plateforme 2 à 5 Ko par page ; trois allègements chiffrés (doublon de `Link`, liens de retour, page d'erreur générale), gain attendu 4 à 6 Ko.
+- 2026-12-22 : Jalon 30 planifié — pages élèves plus légères (plan `docs/plans/jalon-30.md`, ADR 0135) : inventaire, allègements, mises à jour n° 22 et 23, demande de fusion.
+- 2026-12-22 : Jalon 29 terminé — demande n° 21 fusionnée par le propriétaire (`13a8a98`), `main` vert, branche repartie de `main`. Dependabot : n° 19 et 20 fermées, n° 22 (CodeQL 4.39.7) et 23 (Next.js 16.5.2 et 3 autres) ouvertes, à traiter au prochain passage.
 - 2026-12-22 : Jalon 29, étape 3 commencée — bilan `docs/bilans/jalon-29.md`, demande de fusion vers `main`.
 - 2026-12-22 : Jalon 29, étape 2 faite — bibliothèque Anthropic 1.14.0 → 1.21.0 ; journal des changements relu (modèles retirés non utilisés, flux jamais renvoyés, nouvelle erreur de connexion non attendue par le code) ; aucune modification du code ; tests simulés des 8 agents identiques à la 1.14.0 (ADR 0134).
 - 2026-12-22 : Jalon 29, étape 1 faite — actions (setup-node 7.2.0, CodeQL 4.39.6) et 7 mises à jour (Next.js 16.5.1, Supabase 2.120.0, Playwright 1.66.0, types de Node.js 22.20.8, eslint-config-next, Prettier 3.10.3, Vite 8.4.2) ; poids des 41 pages comparés : +2 Ko chacune ; liens secondaires de `/espace` sans préchargement (160 → 155 Ko) ; aucun budget relevé ; contrôle complet 11 / 11 (ADR 0133).

@@ -24,7 +24,9 @@ export default async function PageChapitre({ params }: PageProps<"/catalogue/[un
   return (
     <main className="conteneur">
       <p>
-        <Link href={`/catalogue/${unite}`}>← Chapitres</Link>
+        <Link prefetch={false} href={`/catalogue/${unite}`}>
+          ← Chapitres
+        </Link>
       </p>
       <h1>{contexte.chapitreTitre}</h1>
       {video ? (

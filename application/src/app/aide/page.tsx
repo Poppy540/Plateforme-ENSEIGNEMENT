@@ -20,7 +20,9 @@ export default async function PageAide({ searchParams }: PageProps<"/aide">) {
   return (
     <main className="conteneur">
       <p>
-        <Link href={utilisateur ? "/espace" : "/"}>← Retour</Link>
+        <Link prefetch={false} href={utilisateur ? "/espace" : "/"}>
+          ← Retour
+        </Link>
       </p>
       <h1>Aide</h1>
       {!eleve && referentiels.length > 1 && (
@@ -28,6 +30,7 @@ export default async function PageAide({ searchParams }: PageProps<"/aide">) {
           Pays :{" "}
           {referentiels.map((r) => (
             <Link
+              prefetch={false}
               key={r.code}
               href={`/aide?referentiel=${encodeURIComponent(r.code)}`}
               aria-current={r.code === courant?.code ? "page" : undefined}
@@ -70,8 +73,10 @@ export default async function PageAide({ searchParams }: PageProps<"/aide">) {
         </>
       ) : (
         <p>
-          <Link href="/connexion">Connecte-toi</Link> pour poser une question à l&apos;assistant
-          d&apos;aide.
+          <Link prefetch={false} href="/connexion">
+            Connecte-toi
+          </Link>{" "}
+          pour poser une question à l&apos;assistant d&apos;aide.
         </p>
       )}
     </main>
