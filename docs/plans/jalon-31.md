@@ -1,6 +1,6 @@
 # Plan du Jalon 31 — accessibilité revue
 
-**Statut** : validé par le propriétaire le 2026-12-28 (piste choisie, ADR 0138). Prochaine étape : étape 1.
+**Statut** : validé par le propriétaire le 2026-12-28 (piste choisie, ADR 0138). Étape 1 faite : revue `docs/accessibilite/revue-jalon-31.md` (41 pages : audit, mode sombre, clavier, écran de 320 px ; 4 écarts, E1 à E4). Prochaine étape : étape 2.
 
 **Objectif** : que chaque page soit utilisable par un élève qui voit mal, qui navigue au clavier, qui utilise un lecteur d'écran ou qui agrandit le texte sur un petit téléphone. Puis le garder par des tests.
 
