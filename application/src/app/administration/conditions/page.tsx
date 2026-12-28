@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { decompte, type ConditionEvaluee, type EtatCondition } from "@/lib/pilote/conditions";
@@ -6,6 +7,8 @@ import { conditionsDuPilote } from "@/lib/serveur/conditions-pilote";
 import { cocher, decocher } from "./actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
 import type { FormatsDates } from "@/lib/dates";
+
+export const metadata: Metadata = { title: "Conditions du pilote" };
 
 // Tableau des 12 conditions du pilote (ADR 0078) : vérifiées par la plateforme quand c'est possible, sinon cochées
 // par le propriétaire avec une preuve courte et datée (tracée). Le décompte sert à la décision de démarrer (G2).

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
@@ -7,6 +8,8 @@ import { appellationsParReferentiel } from "@/lib/serveur/referentiels";
 import { annulerInvitations, capacite } from "./actions";
 import { ActionsCode, FormulaireClasse } from "./formulaires";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Classes du pilote" };
 
 // Classes du pilote (ADR 0063, 0067) : création, liste sans les codes, nouveaux codes, annulation.
 

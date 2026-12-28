@@ -5,7 +5,9 @@ import "./globals.css";
 
 // Aucune police téléchargée : polices du système, pour économiser la bande passante.
 export const metadata: Metadata = {
-  title: identite.nom,
+  // Un titre d'onglet par page (WCAG 2.4.2 ; Jalon 31, ADR 0139) : « Titre de la page · nom de la plateforme ».
+  // Titres fixes : jamais de prénom ni de nom, l'historique d'un téléphone partagé les garderait.
+  title: { default: identite.nom, template: `%s · ${identite.nom}` },
   description: identite.description,
   icons: { icon: "/icone.svg" },
 };

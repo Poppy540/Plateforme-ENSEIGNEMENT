@@ -19,9 +19,12 @@ export function FormulaireCode() {
         pattern="[0-9 ]*"
         maxLength={7}
         required
+        // Erreur reliée au champ (WCAG 3.3.1 ; ADR 0139) : le lecteur d'écran la redit en revenant sur le champ.
+        aria-invalid={etat?.erreur ? true : undefined}
+        aria-describedby={etat?.erreur ? "erreur-code" : undefined}
       />
       {etat?.erreur && (
-        <p role="alert" className="erreur">
+        <p id="erreur-code" role="alert" className="erreur">
           {etat.erreur}
         </p>
       )}

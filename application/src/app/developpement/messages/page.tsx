@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { simulationAutorisee } from "@/lib/serveur/configuration";
 import { messagesSimules } from "@/lib/serveur/messagerie";
+
+export const metadata: Metadata = { title: "Messages simulés" };
 
 // Boîte de réception simulée : n'existe qu'en développement et en test (aucun vrai SMS ni email).
 export default async function PageMessagesSimules() {

@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { accueilVu } from "@/lib/serveur/pilote";
 import { commencer } from "./actions";
+
+export const metadata: Metadata = { title: "Bienvenue dans l'espace référent" };
 
 // Accueil du référent (ADR 0070) : proposé en tête de son espace tant qu'il ne l'a pas fermé, toujours accessible.
 

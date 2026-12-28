@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
@@ -5,6 +6,8 @@ import { quizPourReferent } from "@/lib/serveur/evaluateur";
 import { FormulaireDecisionContenu, FormulaireRevisionContenu } from "../../formulaires-contenu";
 import { deciderSurQuiz, demanderRevisionQuiz } from "./actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Quiz à relire" };
 
 const LIBELLES = { brouillon: "Brouillon", valide: "Validé", rejete: "Rejeté" } as const;
 const TYPES = { qcm: "QCM", vrai_faux: "Vrai ou faux", reponse_courte: "Réponse courte" } as const;

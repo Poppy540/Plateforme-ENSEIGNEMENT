@@ -1,0 +1,61 @@
+# Tests SIMULÉS des 8 agents quand les dépendances changent (Jalon 31, ADR 0140) : une mise à jour de la
+# bibliothèque Anthropic ou d'une autre dépendance ne doit pas changer leur comportement. Sans clé ni coût :
+# aucun passage réel ici (il reste dans tests-agents.yml, sur accord du propriétaire). Le résultat est comparé
+# à la liste des non-conformes attendus en simulation (tests/non-conformes-simulation.json).
+name: Agents après une mise à jour
+
+on:
+  push:
+    paths:
+      - "application/package.json"
+      - "application/pnpm-lock.yaml"
+      - "tests/non-conformes-simulation.json"
+      - ".github/workflows/agents-dependances.yml"
+  pull_request:
+    paths:
+      - "application/package.json"
+      - "application/pnpm-lock.yaml"
+      - "tests/non-conformes-simulation.json"
+      - ".github/workflows/agents-dependances.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: application
+    env:
+      MODE_MODELE: simulation
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: application/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: application/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Tests simulés des 8 agents, comparés aux non-conformes attendus
+        run: |
+          echec=0
+          for agent in professeur scenariste evaluateur tuteur support coordinateur conformite recruteur; do
+            sortie=$(pnpm test:agents --agent "$agent" 2>&1) || true
+            if ! grep -qE "NON CONFORMES|Tous les scénarios sont conformes" <<<"$sortie"; then
+              echo "::error::$agent : la batterie n'a pas abouti"; echo "$sortie" | tail -20; echec=1; continue
+            fi
+            obtenu=$(grep -oP "NON CONFORMES : \K.*" <<<"$sortie" || true)
+            attendu=$(jq -r --arg a "$agent" '.[$a]' ../tests/non-conformes-simulation.json)
+            if [ "$obtenu" = "$attendu" ]; then
+              echo "$agent : conforme à l'attendu (${obtenu:-aucun non-conforme})"
+            else
+              echo "::error::$agent : non-conformes « ${obtenu:-aucun} », attendus « ${attendu:-aucun} »"; echec=1
+            fi
+          done
+          exit $echec

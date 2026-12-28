@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { roleCompte } from "@/lib/serveur/referent";
 import { utilisateurConnecte } from "@/lib/serveur/session";
 import { FormulaireActivation } from "./formulaire-activation";
+
+export const metadata: Metadata = { title: "Accès enseignant de la classe" };
 
 export default async function PageActivationEnseignant() {
   const utilisateur = await utilisateurConnecte();

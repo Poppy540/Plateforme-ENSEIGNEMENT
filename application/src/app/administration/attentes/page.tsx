@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { URGENCES, decompteAttentes, type EtatAttente, type Urgence } from "@/lib/pilote/attentes";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { attentesDuProprietaire } from "@/lib/serveur/attentes-proprietaire";
+
+export const metadata: Metadata = { title: "Ce qui vous attend" };
 
 // Ce qui vous attend (ADR 0089) : une liste unique, tirée des bilans ; état calculé quand la plateforme le voit,
 // sinon « à confirmer par vous » (docs/attentes-proprietaire.md).

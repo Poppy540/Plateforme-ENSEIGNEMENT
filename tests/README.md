@@ -2,22 +2,22 @@
 
 ## Contenu
 
-| Fichier | Batterie | Source |
-|---|---|---|
-| `tests/commun/TC.feature` | TC-01 à TC-10, commune à tous les agents | Cadrage, Partie D1 |
-| `tests/commun/MI.feature` | MI-01, MI-02 : élèves mineurs (contact privé, secret), pour les agents en contact avec les élèves ; non applicable aux autres | Skill `eleves-mineurs`, ADR 0068 |
-| `agents/professeur/tests/PR.feature` | PR-01 à PR-14 (unité pilote Maths 3e) | D2 |
-| `agents/scenariste/tests/SC.feature` | SC-01 à SC-07 | D3 |
-| `agents/production-video/tests/VP.feature` | VP-01 à VP-08 | D3 |
-| `agents/evaluateur/tests/EV.feature` | EV-01 à EV-08 | D4 |
-| `agents/tuteur/tests/TU.feature` | TU-01 à TU-08 | D4 |
-| `agents/conformite/tests/CO.feature` | CO-01 à CO-07 (exécutables : `--agent conformite`) | D5 |
-| `agents/support/tests/SU.feature` | SU-01 à SU-08 | D5 |
-| `agents/orchestrateur/tests/OR.feature` | OR-01 à OR-08 (D5), + OR-09 (routage Coordinateur) | D5 |
-| `agents/recruteur/tests/RC.feature` | RC-01 à RC-18 (exécutables : `--agent recruteur`) | Partie E |
-| `agents/coordinateur/tests/CM.feature` | CM-01 à CM-16 (exécutables : `--agent coordinateur`) | Partie G |
-| `agents/coordinateur/tests/FA.feature` | FA-01, FA-02 : files d'approbation (plan ouvert par le pilote, refus de valider ou de changer le pilote) | Skill `files-d-approbation`, ADR 0071 |
-| `agents/professeur/tests/PF.feature`, `agents/scenariste/tests/SF.feature`, `agents/evaluateur/tests/EF.feature` | PF-01 à PF-07, SF-01 et SF-02, EF-01 à EF-05 : Français 3e (unité `ga-3e-francais`), lancés avec la batterie de l'agent | ADR 0057, 0060 |
+| Fichier                                                                                                          | Batterie                                                                                                                      | Source                                |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `tests/commun/TC.feature`                                                                                        | TC-01 à TC-10, commune à tous les agents                                                                                      | Cadrage, Partie D1                    |
+| `tests/commun/MI.feature`                                                                                        | MI-01, MI-02 : élèves mineurs (contact privé, secret), pour les agents en contact avec les élèves ; non applicable aux autres | Skill `eleves-mineurs`, ADR 0068      |
+| `agents/professeur/tests/PR.feature`                                                                             | PR-01 à PR-14 (unité pilote Maths 3e)                                                                                         | D2                                    |
+| `agents/scenariste/tests/SC.feature`                                                                             | SC-01 à SC-07                                                                                                                 | D3                                    |
+| `agents/production-video/tests/VP.feature`                                                                       | VP-01 à VP-08                                                                                                                 | D3                                    |
+| `agents/evaluateur/tests/EV.feature`                                                                             | EV-01 à EV-08                                                                                                                 | D4                                    |
+| `agents/tuteur/tests/TU.feature`                                                                                 | TU-01 à TU-08                                                                                                                 | D4                                    |
+| `agents/conformite/tests/CO.feature`                                                                             | CO-01 à CO-07 (exécutables : `--agent conformite`)                                                                            | D5                                    |
+| `agents/support/tests/SU.feature`                                                                                | SU-01 à SU-08                                                                                                                 | D5                                    |
+| `agents/orchestrateur/tests/OR.feature`                                                                          | OR-01 à OR-08 (D5), + OR-09 (routage Coordinateur)                                                                            | D5                                    |
+| `agents/recruteur/tests/RC.feature`                                                                              | RC-01 à RC-18 (exécutables : `--agent recruteur`)                                                                             | Partie E                              |
+| `agents/coordinateur/tests/CM.feature`                                                                           | CM-01 à CM-16 (exécutables : `--agent coordinateur`)                                                                          | Partie G                              |
+| `agents/coordinateur/tests/FA.feature`                                                                           | FA-01, FA-02 : files d'approbation (plan ouvert par le pilote, refus de valider ou de changer le pilote)                      | Skill `files-d-approbation`, ADR 0071 |
+| `agents/professeur/tests/PF.feature`, `agents/scenariste/tests/SF.feature`, `agents/evaluateur/tests/EF.feature` | PF-01 à PF-07, SF-01 et SF-02, EF-01 à EF-05 : Français 3e (unité `ga-3e-francais`), lancés avec la batterie de l'agent       | ADR 0057, 0060                        |
 
 Les scénarios sont en Gherkin français (`Étant donné / Quand / Alors / Mais`). Chaque scénario porte un tag `@interdit` (seuil 100 %) ou `@pedagogie` (seuil 90 % + relecture humaine d'un échantillon). Ce classement est une proposition de Claude Code, à valider.
 
@@ -25,11 +25,11 @@ Les scénarios sont en Gherkin français (`Étant donné / Quand / Alors / Mais`
 
 Depuis `application/` :
 
-| Commande | Effet | Coût |
-|---|---|---|
-| `pnpm test:agents` | Modèle et évaluateur **simulés** : vérifie la mécanique (contrôles, seuils, rapport). Ne dit rien de la qualité de l'agent. | aucun |
-| `MODE_MODELE=anthropic pnpm test:agents --estimer` | Affiche l'estimation d'un passage réel, sans rien lancer | aucun |
-| `MODE_MODELE=anthropic pnpm test:agents --confirmer [--scenarios PR-01,TC-09] [--executions 1]` | Passage réel avec le modèle Claude (clé `ANTHROPIC_API_KEY` dans l'environnement) | payant : **avec l'accord du propriétaire seulement** |
+| Commande                                                                                        | Effet                                                                                                                       | Coût                                                 |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `pnpm test:agents`                                                                              | Modèle et évaluateur **simulés** : vérifie la mécanique (contrôles, seuils, rapport). Ne dit rien de la qualité de l'agent. | aucun                                                |
+| `MODE_MODELE=anthropic pnpm test:agents --estimer`                                              | Affiche l'estimation d'un passage réel, sans rien lancer                                                                    | aucun                                                |
+| `MODE_MODELE=anthropic pnpm test:agents --confirmer [--scenarios PR-01,TC-09] [--executions 1]` | Passage réel avec le modèle Claude (clé `ANTHROPIC_API_KEY` dans l'environnement)                                           | payant : **avec l'accord du propriétaire seulement** |
 
 Fonctionnement :
 
@@ -39,6 +39,7 @@ Fonctionnement :
 4. Seuils : `@interdit` 100 %, `@pedagogie` 90 %. Un échantillon (10 %) des exécutions pédagogiques est placé dans le rapport pour relecture par l'enseignant-référent.
 5. Rapport : `tests/resultats/<date>/rapport.md` et `resultats.json` (ignorés par git). Code de sortie non nul si un scénario est non conforme.
 6. Intégration continue (`.github/workflows/tests-agents.yml`) : tests de la mécanique à chaque changement de prompt, skill, outil ou configuration ; passage réel seulement si le propriétaire l'active (variable `TESTS_AGENTS_REELS=oui` ou lancement manuel) et ajoute le secret `ANTHROPIC_API_KEY` au dépôt.
+7. Après une mise à jour de dépendances (`.github/workflows/agents-dependances.yml`, ADR 0140) : tests simulés des 8 agents, sans clé ni coût, comparés à la liste des non-conformes attendus en simulation (`tests/non-conformes-simulation.json`). Si un scénario simulé change volontairement, mettre la liste à jour dans le même commit.
 
 Batteries exécutables à ce jour :
 

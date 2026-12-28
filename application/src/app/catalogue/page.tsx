@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { capitale } from "@/lib/pack-pays/appellation";
 import { exigerEleveActif } from "@/lib/serveur/acces-eleve";
 import { catalogue } from "@/lib/serveur/catalogue";
+
+export const metadata: Metadata = { title: "Mes cours" };
 
 export default async function PageCatalogue({ searchParams }: PageProps<"/catalogue">) {
   const utilisateur = await exigerEleveActif();

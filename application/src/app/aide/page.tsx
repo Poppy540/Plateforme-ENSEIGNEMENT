@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { contexteEleve } from "@/lib/serveur/catalogue";
 import { optionsInscription } from "@/lib/serveur/requetes";
@@ -5,6 +6,8 @@ import { utilisateurConnecte } from "@/lib/serveur/session";
 import { accesElevesOuvert } from "@/lib/serveur/disponibilite";
 import { faqDuSite, LONGUEUR_MESSAGE_MAX } from "@/lib/serveur/support";
 import { FormulaireAide } from "./formulaire";
+
+export const metadata: Metadata = { title: "Aide" };
 
 export default async function PageAide({ searchParams }: PageProps<"/aide">) {
   const utilisateur = await utilisateurConnecte();

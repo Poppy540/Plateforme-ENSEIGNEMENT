@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { utilisateurConnecte } from "@/lib/serveur/session";
 import { EnregistrementHorsLigne } from "../composants/hors-ligne";
 import { FormulaireConnexion } from "./formulaire-connexion";
+
+export const metadata: Metadata = { title: "Connexion" };
 
 export default async function PageConnexion() {
   if (await utilisateurConnecte()) redirect("/espace");

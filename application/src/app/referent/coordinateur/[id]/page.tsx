@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { rapportPourReferent } from "@/lib/serveur/coordinateur";
 import { FormulaireClore, FormulaireProposition } from "../formulaires";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Revue de cohérence" };
 
 const GRAVITE = { elevee: "élevée", moyenne: "moyenne", faible: "faible" } as const;
 const TYPES: Record<string, string> = {

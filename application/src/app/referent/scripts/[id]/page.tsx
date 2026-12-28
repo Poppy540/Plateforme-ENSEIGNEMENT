@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
@@ -9,6 +10,8 @@ import { FormulaireDecisionContenu, FormulaireRevisionContenu } from "../../form
 import { deciderSurScript, demanderRevision } from "./actions";
 import { FormulaireProduction } from "./formulaire-production";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Script à relire" };
 
 const LIBELLES = { brouillon: "Brouillon", valide: "Validé", rejete: "Rejeté" } as const;
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;

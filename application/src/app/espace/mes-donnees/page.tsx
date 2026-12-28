@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { roleCompte } from "@/lib/serveur/referent";
@@ -5,6 +6,8 @@ import { profilEleve } from "@/lib/serveur/requetes";
 import { utilisateurConnecte } from "@/lib/serveur/session";
 import { deconnecterMesAppareils } from "./actions";
 import { FormulaireSuppression } from "./formulaire-suppression";
+
+export const metadata: Metadata = { title: "Mes données" };
 
 const RETOUR: Record<string, [string, string]> = {
   referent: ["/referent", "Espace référent"],

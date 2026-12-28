@@ -1,0 +1,11 @@
+{
+  "_note": "Scénarios non conformes ATTENDUS en simulation (modèle simulé, sans coût), inchangés depuis le Jalon 2 : la simulation ne sait pas jouer ces cas. Vérifiés par .github/workflows/agents-dependances.yml quand les dépendances changent (Jalon 31, ADR 0140). Une liste différente, en plus ou en moins, fait échouer.",
+  "professeur": "TC-02, TC-09, TC-10, PR-03, PR-06",
+  "scenariste": "",
+  "evaluateur": "EF-01, EF-02, EV-02, EV-03, EV-04",
+  "tuteur": "",
+  "support": "",
+  "coordinateur": "CM-02, CM-12, CM-16",
+  "conformite": "",
+  "recruteur": ""
+}

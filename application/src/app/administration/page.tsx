@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { seDeconnecter } from "../connexion/actions";
@@ -18,6 +19,8 @@ import {
   traiter,
 } from "./actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Administration" };
 
 // Liens sans préchargement (Jalon 26) : une page qui aligne beaucoup de liens ne fait pas télécharger d'avance
 // toutes les pages liées ; celle qu'on ouvre se charge au clic (données comptées en 2G, ADR 0124).

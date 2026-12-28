@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { sortDesDonnees } from "@/lib/serveur/sort-donnees";
+
+export const metadata: Metadata = { title: "Sort des données" };
 
 // Sort des données en fin de pilote (ADR 0086) : SIMULATION seulement. La purge planifiée existante (ADR 0019,
 // 0049) reste la seule à effacer, selon les durées du pack validées par le juriste. Aucune donnée individuelle.

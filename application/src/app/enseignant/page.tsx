@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { seDeconnecter } from "../connexion/actions";
@@ -5,6 +6,8 @@ import { FormulaireDeconnexion } from "../composants/hors-ligne";
 import { mesClasses, tableauClasse, type TableauClasse } from "@/lib/serveur/classes";
 import { roleCompte } from "@/lib/serveur/referent";
 import { utilisateurConnecte } from "@/lib/serveur/session";
+
+export const metadata: Metadata = { title: "Suivi de ma classe" };
 
 // Vue de l'enseignant de la classe pilote (ADR 0063) : chiffres agrégés seulement, masqués sous 5 élèves.
 

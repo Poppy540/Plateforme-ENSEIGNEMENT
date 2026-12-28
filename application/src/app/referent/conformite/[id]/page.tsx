@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { rapportConformite } from "@/lib/serveur/conformite";
 import { clore } from "../actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Rapport d'écart" };
 
 const CONFIANCE = { elevee: "élevée", moyenne: "moyenne", faible: "faible" } as const;
 const DONNEE = {

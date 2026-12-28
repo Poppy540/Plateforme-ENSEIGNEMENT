@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { messageDeLAdresse } from "@/lib/serveur/message-adresse";
 import Link from "next/link";
 import { CRITERES } from "@/lib/pilote/criteres";
@@ -5,6 +6,8 @@ import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { journalDuPilote, type EntreeJournal } from "@/lib/serveur/journal-pilote";
 import { noter } from "./actions";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Journal du pilote" };
 
 // Journal du pilote (ADR 0081) : décisions du propriétaire, datées et tracées. Les suspensions et reprises
 // viennent des boutons de l'administration ; les points hebdomadaires et notes s'ajoutent ici.

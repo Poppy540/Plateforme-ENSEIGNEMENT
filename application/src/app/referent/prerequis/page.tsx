@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { exigerReferent } from "@/lib/serveur/acces-referent";
 import { liensAValider } from "@/lib/serveur/referent";
+
+export const metadata: Metadata = { title: "Liens de prérequis à valider" };
 
 // Liens sans préchargement (Jalon 26, ADR 0124) : un lien par chapitre, la page liée se charge au clic.
 

@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { aujourdhui } from "@/lib/serveur/base";
 import Link from "next/link";
 import { libelleJournal } from "@/lib/pilote/semaine";
 import { exigerAdministrateur } from "@/lib/serveur/acces-administration";
 import { finDeSemaine, semaineDuPilote, versionDemandee } from "@/lib/serveur/semaine-pilote";
 import { formatsDuPays } from "@/lib/serveur/affichage";
+
+export const metadata: Metadata = { title: "Semaine du pilote" };
 
 // Rapport hebdomadaire agrégé du pilote (ADR 0082) : les 5 questions du retour d'expérience, semaine et semaine
 // précédente ; version équipe ou version établissement (sans coûts ni détail des agents). Imprimable.
