@@ -1,6 +1,6 @@
 # Plan du Jalon 31 — accessibilité revue
 
-**Statut** : validé par le propriétaire le 2026-12-28 (piste choisie, ADR 0138). Étape 1 faite : revue `docs/accessibilite/revue-jalon-31.md` (41 pages : audit, mode sombre, clavier, écran de 320 px ; 4 écarts, E1 à E4). Étape 2 faite (ADR 0139) : titre d'onglet sur 47 pages et test de garde ; erreurs de connexion reliées au champ ; vérification complète (audit, mode sombre, clavier, 320 px) de toutes les pages dans le test des poids, 0 écart ; contrôle complet 11 / 11. Prochaine étape : étape 3.
+**Statut** : validé par le propriétaire le 2026-12-28 (piste choisie, ADR 0138). Étape 1 faite : revue `docs/accessibilite/revue-jalon-31.md` (41 pages : audit, mode sombre, clavier, écran de 320 px ; 4 écarts, E1 à E4). Étape 2 faite (ADR 0139) : titre d'onglet sur 47 pages et test de garde ; erreurs de connexion reliées au champ ; vérification complète (audit, mode sombre, clavier, 320 px) de toutes les pages dans le test des poids, 0 écart ; contrôle complet 11 / 11. Étape 3 faite (ADR 0140) : Vite 8.4.5 (n° 26) ; workflow `agents-dependances.yml`, tests simulés des 8 agents à chaque changement de dépendances, comparés à `tests/non-conformes-simulation.json`. Prochaine étape : étape 4.
 
 **Objectif** : que chaque page soit utilisable par un élève qui voit mal, qui navigue au clavier, qui utilise un lecteur d'écran ou qui agrandit le texte sur un petit téléphone. Puis le garder par des tests.
 
