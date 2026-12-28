@@ -57,6 +57,9 @@ test("le référent rejette sans commentaire : refusé ; puis valide un chapitre
 
   // L'élève de 3e (inscrit dans les tests du catalogue) voit maintenant ce chapitre.
   await page.getByRole("button", { name: "Se déconnecter" }).click();
+  // Attendre la fin de la déconnexion (retour à l'accueil), comme les autres tests : sinon sa redirection
+  // arrive après l'ouverture de la page de connexion (échec aléatoire vu sur GitHub, Jalon 31).
+  await expect(page).toHaveURL(/\/$/);
   await seConnecter(page, "+999 000 001 01");
   await page.goto("/catalogue/ga-3e-mathematiques");
   await expect(page.getByText("Systèmes d'équations")).toBeVisible();
