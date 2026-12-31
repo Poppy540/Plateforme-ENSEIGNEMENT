@@ -24,6 +24,7 @@ permissions:
 jobs:
   simulation:
     runs-on: ubuntu-latest
+    timeout-minutes: 15  # revue du Jalon 32, S28 : jamais 6 heures pour une tâche bloquée
     defaults:
       run:
         working-directory: application

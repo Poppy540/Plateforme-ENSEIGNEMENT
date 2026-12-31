@@ -1,6 +1,6 @@
 # Revue de sécurité et de confidentialité — Jalons 25 à 31
 
-**Date** : 2026-12-28 · **Jalon 32, étape 1** (ADR 0141) · **Auteur** : Claude Code · **À relire par** : le propriétaire.
+**Date** : 2026-12-28 · **Jalon 32, étape 1** (ADR 0141) · **Corrections** : S25 à S31 appliquées le 2026-12-31 (étape 2, ADR 0142) · **Auteur** : Claude Code · **À relire par** : le propriétaire.
 
 **Périmètre** : tout ce qui a changé depuis le début du Jalon 25 (commit `26c5c9e`), soit 52 commits et 75 fichiers de code, de flux GitHub ou de configuration :
 
@@ -96,7 +96,13 @@ Elle peut aussi écrire un jeton en cache sur le disque.
 | S27 | Nouvelle faille minimatch (GHSA-c859-jr93-m5j4, modérée) dans ESLint seulement, comme celle déjà excusée : la correction (minimatch 11) casse ESLint 9.                               | L'écrire dans `exceptions-audit.json` avec la même raison et la même échéance (2027-01-31) (étape 2).  |
 | S28 | Aucun flux ne fixe de durée maximale (`timeout-minutes`) : une tâche bloquée tournerait jusqu'à 6 heures. Cela gaspille des minutes de GitHub, sans risque pour les données.          | Fixer une durée par tâche, et un test qui l'exige (étape 2).                                           |
 | S29 | La liste attendue des tests simulés (`tests/non-conformes-simulation.json`) peut être modifiée dans la même demande qu'une régression, et la masquer.                                 | Relecture de la demande par le propriétaire, qui fusionne. Le bilan nomme tout changement de la liste. |
-| S30 | Si la variable `ANTHROPIC_BASE_URL` était posée sur le serveur, la bibliothèque enverrait les appels, clé comprise, à cette adresse. Il faut déjà contrôler le serveur pour la poser. | `pnpm verifier:production` refuse une `ANTHROPIC_BASE_URL` posée (étape 2).                            |
+| S30 | Si la variable `ANTHROPIC_BASE_URL` était posée sur le serveur, la bibliothèque enverrait les appels, clé comprise, à cette adresse. Il faut déjà contrôler le serveur pour la poser. | Adresse officielle fixée dans le code du client (étape 2 ; ADR 0142).                                  |
+
+### Trouvé pendant les corrections
+
+| #   | Constat                                                                                                                                                                                                                          | Suite                                                              |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| S31 | Nouvelle faille **élevée** de js-yaml (GHSA-2xrw-5p2q-h55j), publiée après la revue. js-yaml n'est utilisé que par ESLint ; la plateforme lit ses YAML avec `yaml`. L'audit rendait le contrôle complet rouge, sur `main` aussi. | Version 4.3.3 imposée, publiée le 6 décembre (étape 2 ; ADR 0142). |
 
 ## 4. Non vérifié
 

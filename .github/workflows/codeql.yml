@@ -19,6 +19,7 @@ permissions:
 jobs:
   analyse:
     runs-on: ubuntu-latest
+    timeout-minutes: 30  # revue du Jalon 32, S28 : jamais 6 heures pour une tâche bloquée
     permissions:
       contents: read
       security-events: write

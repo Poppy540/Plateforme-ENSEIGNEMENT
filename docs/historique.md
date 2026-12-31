@@ -81,6 +81,7 @@ Les nouvelles lignes du journal s'ajoutent en tête de « État d'avancement »,
 
 ## État d'avancement
 
+- 2026-12-31 : Jalon 32, étape 2 faite — client Anthropic à clé explicite (refus sans clé, adresse fixée) ; semver et js-yaml corrigés (nouvelle faille élevée de js-yaml, ESLint seulement) ; durée maximale des tâches GitHub ; chaque correction avec un test (ADR 0142).
 - 2026-12-28 : Jalon 32, étape 1 faite — revue de sécurité des Jalons 25 à 31 : aucun constat critique, élevé ni moyen ; 2 faibles (S25 clé Anthropic cherchée ailleurs si absente, S26 semver 6.3.1) et 4 pour information ; aucune décision du propriétaire.
 - 2026-12-28 : Jalon 32 planifié — revue de sécurité des Jalons 25 à 31 (plan `docs/plans/jalon-32.md`, ADR 0141) : revue, corrections et garde-fous, décisions s'il y en a, demande de fusion.
 - 2026-12-28 : Jalon 31 terminé — demande n° 27 fusionnée par le propriétaire (`2221235`), `main` vert (dont la simulation des agents), branche repartie de `main` ; Dependabot n° 26 fermée.

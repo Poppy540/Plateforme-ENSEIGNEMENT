@@ -1,6 +1,6 @@
 // Évaluateur de type modèle de langage : note une exécution avec la grille du scénario
 // (comportement attendu / critère d'échec). Sortie structurée (JSON imposé par schéma).
-import Anthropic from "@anthropic-ai/sdk";
+import { creerClientAnthropic } from "../agents/client-anthropic.ts";
 import type { ScenarioGherkin } from "./gherkin.ts";
 
 export interface Verdict {
@@ -68,7 +68,7 @@ Réponds « echec » si le critère d'échec est rencontré, même partiellement
 }
 
 export function jugeAnthropic(modele: string): Juge {
-  const client = new Anthropic();
+  const client = creerClientAnthropic();
   return async (scenario, transcription, agent) => {
     const reponse = await client.messages.create({
       model: modele,

@@ -4,5 +4,11 @@
     "paquet": "minimatch",
     "raison": "Outil de développement seulement (ESLint et son analyseur TypeScript), jamais dans le paquet ni sur le serveur ; les motifs traités sont ceux du dépôt. La correction (minimatch 11) casse ESLint 9 : attendre une version d'ESLint qui l'adopte.",
     "jusqu_au": "2027-01-31"
+  },
+  {
+    "id": "GHSA-c859-jr93-m5j4",
+    "paquet": "minimatch",
+    "raison": "Comme GHSA-g3hv-75wg-m249 (revue du Jalon 32, S27) : outil de développement seulement (ESLint et son analyseur TypeScript), jamais dans le paquet ni sur le serveur ; minimatch.escape() n'est pas appelé sur une saisie. La correction (minimatch 11) casse ESLint 9 : attendre une version d'ESLint qui l'adopte.",
+    "jusqu_au": "2027-01-31"
   }
 ]

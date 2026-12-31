@@ -1,6 +1,6 @@
 # Plan du Jalon 32 — revue de sécurité des Jalons 25 à 31
 
-**Statut** : validé par le propriétaire le 2026-12-28 (piste choisie, ADR 0141). Étape 1 faite : [revue](../securite/revue-jalon-32.md) — 0 critique, 0 élevé, 0 moyen, 2 faibles (S25 la bibliothèque Anthropic cherche une autre clé si la nôtre manque, S26 semver 6.3.1), 4 informations (S27-S30) ; aucune décision du propriétaire. Prochaine étape : étape 2.
+**Statut** : validé par le propriétaire le 2026-12-28 (piste choisie, ADR 0141). Étape 1 faite : [revue](../securite/revue-jalon-32.md) — 0 critique, 0 élevé, 0 moyen, 2 faibles (S25 la bibliothèque Anthropic cherche une autre clé si la nôtre manque, S26 semver 6.3.1), 4 informations (S27-S30) ; aucune décision du propriétaire. Étape 2 faite (ADR 0142) : client Anthropic avec clé explicite et adresse fixée, sinon refus (S25, S30) ; semver 6.3.2 et js-yaml 4.3.3 imposés (S26, S31 trouvé pendant les corrections) ; exception minimatch (S27) ; durée maximale des tâches GitHub (S28) ; chacun avec un test. Aucune décision du propriétaire : étape 3 sans objet. Prochaine étape : étape 4.
 
 **Objectif** : la dernière revue de sécurité date du Jalon 24 (`docs/securite/revue-jalon-24.md`) et couvrait les Jalons 16 à 23. Depuis, les Jalons 25 à 31 ont ajouté ou modifié :
 

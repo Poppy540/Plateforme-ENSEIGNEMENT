@@ -47,6 +47,7 @@ permissions:
 jobs:
   mecanique:
     runs-on: ubuntu-latest
+    timeout-minutes: 15  # revue du Jalon 32, S28 : jamais 6 heures pour une tâche bloquée
     defaults:
       run:
         working-directory: application
@@ -69,6 +70,7 @@ jobs:
     needs: mecanique
     if: vars.TESTS_AGENTS_REELS == 'oui' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 120  # revue du Jalon 32, S28 ; passage réel : plusieurs scénarios et exécutions
     defaults:
       run:
         working-directory: application
